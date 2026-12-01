@@ -1,1440 +1,2029 @@
 <!DOCTYPE html>
 <html lang="ro" class="scroll-smooth">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CoClean Timișoara | Curățenie Industrială, Comercială și Sablare Gheață Carbonică</title>
-<meta name="description" content="CoClean (ARCO SAUBER SRL) Timișoara - Servicii profesionale de curățenie industrială, spălare mecanizată pardoseli ESD, sablare cu gheață carbonică și întreținere birouri.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<script>
-(function() {
-  try {
-    var saved = localStorage.getItem('coclean-theme');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    }
-  } catch (e) {}
-})();
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-      },
-      colors: {
-        navy: {
-          800: '#1E3A8A',
-          900: '#0F172A',
-          950: '#090D16',
-        },
-        tealbrand: {
-          50: '#F0FDFA',
-          100: '#CCFBF1',
-          400: '#2DD4BF',
-          500: '#14B8A6',
-          600: '#0D9488',
-          700: '#0F766E',
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CoClean Timișoara | Curățenie Industrială, Comercială și Sablare Gheață Carbonică</title>
+  <meta name="description"
+    content="CoClean (ARCO SAUBER SRL) Timișoara - Servicii profesionale de curățenie industrială, spălare mecanizată pardoseli ESD, sablare cu gheață carbonică și întreținere birouri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('coclean-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            iron: {
+              850: '#161B22',
+              900: '#11161D',
+              950: '#0A0D12',
+            },
+            signal: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            tealbrand: {
+              50: '#F0FDFA',
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
         }
       }
     }
-  }
-}
-</script>
-<style>
-.service-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-}
-.service-card:hover {
-  transform: translateY(-4px);
-}
-.reveal-item {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-item.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.hero-stagger {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.hero-delay-1 { animation-delay: 0.06s; }
-.hero-delay-2 { animation-delay: 0.14s; }
-.hero-delay-3 { animation-delay: 0.22s; }
-.hero-delay-4 { animation-delay: 0.30s; }
-@keyframes heroEnter {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes panelSwap {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.panel-animate {
-  animation: panelSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-item, .hero-stagger, .panel-animate {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
-  }
-}
-input[type="radio"]:checked + .radio-card-box {
-  border-color: #0D9488;
-  box-shadow: 0 0 0 1px #0D9488;
-}
-input[type="radio"]:checked + .radio-card-box .radio-dot {
-  border-color: #0D9488;
-  background-color: #0D9488;
-}
-input[type="radio"]:checked + .radio-card-box .radio-dot::after {
-  content: '';
-  display: block;
-  width: 5px;
-  height: 5px;
-  background: white;
-}
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-input[type="range"]::-webkit-slider-runnable-track {
-  background: #CBD5E1;
-  height: 6px;
-}
-.dark input[type="range"]::-webkit-slider-runnable-track {
-  background: #334155;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  margin-top: -5px;
-  background-color: #0D9488;
-  height: 16px;
-  width: 16px;
-  border: 2px solid #ffffff;
-}
-.dark input[type="range"]::-webkit-slider-thumb {
-  border-color: #0F172A;
-}
-.mobile-drawer {
-  transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-</style>
-</head>
-<body class="bg-white dark:bg-navy-950 text-slate-800 dark:text-slate-200 antialiased selection:bg-tealbrand-600 selection:text-white transition-colors duration-200">
-
-<svg class="hidden" aria-hidden="true">
-  <symbol id="ic-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M4 6h16M4 12h11M4 18h16"/>
-  </symbol>
-  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/>
-    <rect x="10" y="7.5" width="4" height="4"/>
-  </symbol>
-  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6 4h4l1.5 4.5-2 1.8a13 13 0 0 0 6.2 6.2l1.8-2L22 14.5V19a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-1z"/>
-  </symbol>
-  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="3" y="5" width="18" height="14"/>
-    <path d="M3 7l9 6 9-6"/>
-  </symbol>
-  <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M5 12h14M13 6l6 6-6 6"/>
-  </symbol>
-  <symbol id="ic-arrow-down-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6 6l12 12M18 9v9H9"/>
-  </symbol>
-  <symbol id="ic-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M12 5v14M6 13l6 6 6-6"/>
-  </symbol>
-  <symbol id="ic-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M7 17L17 7M9 7h8v8"/>
-  </symbol>
-  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M4 6h16M4 12h16M4 18h16"/>
-  </symbol>
-  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6 6l12 12M18 6L6 18"/>
-  </symbol>
-  <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <circle cx="12" cy="12" r="4"/>
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-  </symbol>
-  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/>
-  </symbol>
-  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M5 12.5l4.5 4.5L19 7"/>
-  </symbol>
-  <symbol id="ic-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="3" y="3" width="18" height="18"/>
-    <path d="M8 12.5l3 3 5-6"/>
-  </symbol>
-  <symbol id="ic-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M4 17a8 8 0 1 1 16 0"/>
-    <path d="M12 13l4-4"/>
-    <rect x="10.5" y="12.5" width="3" height="3"/>
-  </symbol>
-  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M12 3l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z"/>
-    <path d="M9 12l2 2 4-4"/>
-  </symbol>
-  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="3" y="3" width="18" height="18"/>
-    <path d="M12 7v5l3.5 2"/>
-  </symbol>
-  <symbol id="ic-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M3 20V10l6 4V10l6 4V5h6v15H3z"/>
-    <path d="M7 17h2M12 17h2M17 17h2"/>
-  </symbol>
-  <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="4" y="3" width="16" height="18"/>
-    <path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>
-  </symbol>
-  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M12 4l9 5-9 5-9-5 9-5z"/>
-    <path d="M3 13l9 5 9-5"/>
-    <path d="M3 17l9 5 9-5"/>
-  </symbol>
-  <symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6 9l6 6 6-6"/>
-  </symbol>
-  <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M14 4h6v6M20 4l-9 9"/>
-    <path d="M18 13v7H4V6h7"/>
-  </symbol>
-  <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M21 3L3 10.5l7.5 3 3 7.5L21 3z"/>
-    <path d="M10.5 13.5L21 3"/>
-  </symbol>
-  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="5" y="11" width="14" height="10"/>
-    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-  </symbol>
-  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="8" y="8" width="12" height="12"/>
-    <path d="M16 8V4H4v12h4"/>
-  </symbol>
-  <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M4 4h16v12H8l-4 4V4z"/>
-  </symbol>
-  <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>
-  </symbol>
-  <symbol id="ic-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M4 7h16M4 17h16"/>
-    <rect x="7" y="5" width="3" height="4"/>
-    <rect x="14" y="15" width="3" height="4"/>
-  </symbol>
-  <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M6 3h9l4 4v14H6V3z"/>
-    <path d="M15 3v4h4M9 12h6M9 16h4"/>
-  </symbol>
-  <symbol id="ic-square-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
-    <rect x="4" y="4" width="16" height="16"/>
-    <path d="M8 12l2.5 2.5L16 9"/>
-  </symbol>
-</svg>
-
-<div class="bg-navy-950 text-slate-300 text-xs border-b border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <span class="font-mono text-slate-400">OPERATOR: <strong class="text-slate-200 font-semibold">ARCO SAUBER SRL</strong></span>
-      <span class="hidden sm:inline text-slate-700">/</span>
-      <span class="inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 text-tealbrand-500 shrink-0"><use href="#ic-pin"></use></svg>
-        <span>Str. Gheorghe Doja Nr. 21, Timișoara</span>
-      </span>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="hidden md:inline text-slate-400">Evaluare și probe tehnice la fața locului</span>
-      <a href="mailto:cocleantm@gmail.com" class="hover:text-white transition-colors font-medium">cocleantm@gmail.com</a>
-    </div>
-  </div>
-</div>
-
-<header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-18 sm:h-20">
-      <a href="#" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-9 h-9 rounded-md bg-navy-900 dark:bg-tealbrand-600 flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105">
-          <svg class="w-5 h-5"><use href="#ic-mark"></use></svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-xl font-extrabold tracking-tight text-navy-900 dark:text-white leading-none">CoClean</span>
-          <span class="text-[10px] font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase mt-1">Industrial & Commercial</span>
-        </div>
-      </a>
-
-      <nav class="hidden lg:flex items-center gap-8">
-        <a href="#servicii" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors">Servicii</a>
-        <a href="#tehnologii" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors">Tehnologii & Protocoale</a>
-        <a href="#acoperire-timis" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors">Acoperire & Hartă</a>
-        <a href="#despre-noi" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors">Mod de lucru</a>
-      </nav>
-
-      <div class="hidden md:flex items-center gap-3">
-        <button type="button" id="theme-toggle-desktop" aria-label="Comută tema dark/light" title="Comută tema dark/light" class="p-2.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-          <svg class="w-4 h-4 hidden dark:block"><use href="#ic-sun"></use></svg>
-          <svg class="w-4 h-4 block dark:hidden"><use href="#ic-moon"></use></svg>
-        </button>
-
-        <a href="tel:0763520744" class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors px-3 py-2 rounded-md">
-          <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400"><use href="#ic-phone"></use></svg>
-          <span class="font-mono">0763 520 744</span>
-        </a>
-
-        <a href="#cerere-oferta" class="inline-flex items-center justify-center gap-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-md shadow-2xs transition-all active:scale-[0.98]">
-          <span>Cere o ofertă</span>
-          <svg class="w-4 h-4"><use href="#ic-arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <div class="flex items-center gap-2 md:hidden">
-        <button type="button" id="theme-toggle-mobile" aria-label="Comută tema dark/light" class="p-2.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md transition-colors">
-          <svg class="w-4 h-4 hidden dark:block"><use href="#ic-sun"></use></svg>
-          <svg class="w-4 h-4 block dark:hidden"><use href="#ic-moon"></use></svg>
-        </button>
-        <a href="tel:0763520744" aria-label="Sună acum" class="p-2.5 text-navy-900 dark:text-white bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md transition-colors">
-          <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400"><use href="#ic-phone"></use></svg>
-        </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Meniu" aria-expanded="false" class="p-2.5 text-slate-700 dark:text-slate-200 hover:text-navy-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none">
-          <svg id="menu-icon-open" class="w-4 h-4 block"><use href="#ic-menu"></use></svg>
-          <svg id="menu-icon-close" class="w-4 h-4 hidden"><use href="#ic-close"></use></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="mobile-menu" class="mobile-drawer hidden md:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
-    <a href="#servicii" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Servicii</a>
-    <a href="#tehnologii" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Tehnologii & Protocoale</a>
-    <a href="#acoperire-timis" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Acoperire & Hartă</a>
-    <a href="#despre-noi" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Mod de lucru</a>
-    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
-      <a href="#cerere-oferta" class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold py-3 rounded-md shadow-2xs">
-        <span>Cere o ofertă</span>
-        <svg class="w-4 h-4"><use href="#ic-arrow-right"></use></svg>
-      </a>
-      <a href="tel:0763520744" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-navy-900 dark:text-white font-semibold py-2.5 rounded-md">
-        <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400"><use href="#ic-phone"></use></svg>
-        <span class="font-mono">0763 520 744</span>
-      </a>
-    </div>
-  </div>
-</header>
-
-<section class="bg-slate-50 dark:bg-navy-900/60 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-    <div class="max-w-3xl">
-      <div class="hero-stagger inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 mb-7">
-        <span class="w-2 h-2 bg-tealbrand-600"></span>
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Timișoara & Parcurile Industriale Timiș</span>
-      </div>
-
-      <h1 class="hero-stagger hero-delay-1 text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-navy-900 dark:text-white tracking-tight leading-[1.12] mb-6">
-        Curățenie industrială, comercială și mentenanță tehnică.
-      </h1>
-
-      <p class="hero-stagger hero-delay-2 text-base sm:text-xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed mb-9 max-w-2xl">
-        Intervenții mecanizate, sablare cu gheață carbonică și întreținere periodică pentru hale de producție, depozite logistice și clădiri de birouri. Evaluare și probe reale la fața locului.
-      </p>
-
-      <div class="hero-stagger hero-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-14">
-        <a href="#cerere-oferta" class="inline-flex items-center justify-center gap-3 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-base sm:text-lg font-bold px-8 py-4 rounded-md shadow-sm transition-all active:scale-[0.99]">
-          <span>Cere o ofertă</span>
-          <svg class="w-5 h-5"><use href="#ic-arrow-down-right"></use></svg>
-        </a>
-
-        <a href="tel:0763520744" class="inline-flex items-center justify-center gap-3 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-navy-900 dark:text-white border border-slate-300 dark:border-slate-700 text-base font-semibold px-7 py-4 rounded-md transition-colors">
-          <svg class="w-5 h-5 text-navy-800 dark:text-tealbrand-400"><use href="#ic-phone"></use></svg>
-          <span class="font-mono">0763 520 744</span>
-        </a>
-      </div>
-
-      <div class="hero-stagger hero-delay-4 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
-        <div class="flex items-start gap-3.5">
-          <div class="p-2 rounded-sm bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
-            <svg class="w-5 h-5"><use href="#ic-gauge"></use></svg>
-          </div>
-          <div>
-            <h2 class="text-sm font-bold text-navy-900 dark:text-white">Probe practice la obiectiv</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Testăm metoda și chimia pe o zonă pilot înainte de contractare.</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3.5">
-          <div class="p-2 rounded-sm bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
-            <svg class="w-5 h-5"><use href="#ic-shield"></use></svg>
-          </div>
-          <div>
-            <h2 class="text-sm font-bold text-navy-900 dark:text-white">Echipă verificată intern</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Personal angajat prin interviu direct cu administratorul, instruit SSM.</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3.5">
-          <div class="p-2 rounded-sm bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
-            <svg class="w-5 h-5"><use href="#ic-clock"></use></svg>
-          </div>
-          <div>
-            <h2 class="text-sm font-bold text-navy-900 dark:text-white">Ofertare în max. 24h</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Program flexibil, adaptat schimburilor de producție sau weekend-urilor.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="servicii" class="py-20 sm:py-28 bg-white dark:bg-navy-950 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-      <div class="max-w-2xl">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">01 / Domenii de activitate</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight mt-2">
-          Servicii structurate pentru spații profesionale
-        </h2>
-      </div>
-      <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
-        Intervenim cu echipamente industriale proprii, fără a perturba fluxul operațional al companiei dvs.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-      <div class="reveal-item service-card bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-11 h-11 rounded-md bg-navy-900 dark:bg-slate-800 text-white flex items-center justify-center">
-              <svg class="w-5 h-5"><use href="#ic-factory"></use></svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-slate-400">IND-01</span>
-          </div>
-          <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-3">Curățenie industrială</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-            Soluții mecanizate și tehnice pentru hale de producție, centre logistice și șantiere industriale.
-          </p>
-
-          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-6">
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Spălare mecanizată pardoseli industriale (beton elicopterizat, epoxidice, <strong class="text-navy-900 dark:text-white">pardoseli ESD</strong>)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Degresare utilaje, linii de producție, benzi transportoare și echipamente</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Curățare la înălțime (ferme metalice, grinzi, tubulatură ventilație, corpuri iluminat)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Curățenie generală <strong class="text-navy-900 dark:text-white">post-constructor</strong> (îndepărtare praf fin, reziduuri mortar/adeziv)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Detartrare instalații de răcire (chillere, schimbătoare de căldură, turnuri)</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800">
-          <a href="#cerere-oferta" onclick="selectServicePreset('Hală industrială / Producție')" class="inline-flex items-center justify-between w-full text-sm font-bold text-navy-900 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors group">
-            <span>Cere ofertă curățenie industrială</span>
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><use href="#ic-arrow-right"></use></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal-item service-card bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-11 h-11 rounded-md bg-navy-800 text-white flex items-center justify-center">
-              <svg class="w-5 h-5"><use href="#ic-building"></use></svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-slate-400">COM-02</span>
-          </div>
-          <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-3">Curățenie comercială și birouri</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-            Întreținere recurentă sau intervenții periodice pentru sedii administrative, showroom-uri și clinici.
-          </p>
-
-          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-6">
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Întreținere zilnică sau săptămânală a birourilor pe bază de abonament lunar</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Spălare profesională geamuri, pereți cortină și compartimentări vitrate</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Curățare prin injecție-extracție pentru mochetă, scaune ergonomice și tapițerii</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Igienizare și dezinfectare grupuri sanitare, oficii și săli de conferință</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Curățenie generală la mutare sau după renovarea spațiilor comerciale</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800">
-          <a href="#cerere-oferta" onclick="selectServicePreset('Spațiu de birouri / Comercial')" class="inline-flex items-center justify-between w-full text-sm font-bold text-navy-900 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors group">
-            <span>Cere ofertă birouri / comercial</span>
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><use href="#ic-arrow-right"></use></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal-item service-card bg-navy-900 dark:bg-slate-900 text-white border border-navy-800 dark:border-slate-700 rounded-lg p-7 sm:p-8 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-11 h-11 rounded-md bg-tealbrand-600 text-white flex items-center justify-center">
-              <svg class="w-5 h-5"><use href="#ic-layers"></use></svg>
-            </div>
-            <span class="font-mono text-xs font-semibold text-tealbrand-400">SPEC-03</span>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">Servicii speciale pentru clienți</h3>
-          <p class="text-sm text-slate-300 mb-6 leading-relaxed">
-            Proceduri tehnice dedicate situațiilor punctiforme, stabilite în urma evaluării depunerilor și a materialelor.
-          </p>
-
-          <ul class="space-y-3 text-sm text-slate-200 border-t border-slate-800 pt-6">
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span><strong class="text-white">Sablare cu gheață carbonică</strong> (matrițe, panouri electrice, role, radiatoare, CNC)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Igienizare tehnică conformă normelor pentru <strong class="text-white">industria alimentară</strong></span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Decapări suprafețe dure (îndepărtare rugină, calcar, adezivi, rășini, flux, calamină)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Intervenții pentru colmatări și desfundare instalații industriale de scurgere</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1"><use href="#ic-check"></use></svg>
-              <span>Curățare motoare, utilaje agricole și echipamente grele</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="mt-8 pt-5 border-t border-slate-800">
-          <a href="#cerere-oferta" onclick="selectServicePreset('Echipamente / Utilaje / Sablare')" class="inline-flex items-center justify-between w-full text-sm font-bold text-tealbrand-400 hover:text-tealbrand-300 transition-colors group">
-            <span>Solicită probă la fața locului</span>
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><use href="#ic-arrow-right"></use></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tehnologii" class="py-20 sm:py-24 bg-slate-50 dark:bg-navy-900/50 border-y border-slate-200 dark:border-slate-800 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-item max-w-2xl mb-12">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">02 / Specificații & Metodologie</span>
-      <h2 class="text-3xl font-extrabold text-navy-900 dark:text-white tracking-tight mt-2">
-        Tehnologii aplicate în funcție de suprafață
-      </h2>
-      <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
-        Selectați o procedură de mai jos pentru a vedea aplicațiile recomandate, tipurile de contaminare eliminate și avantajele operaționale.
-      </p>
-    </div>
-
-    <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
-      <button type="button" onclick="switchTechTab('co2')" id="tab-btn-co2" class="tech-tab-btn text-left p-4 rounded-md border-2 border-tealbrand-600 bg-white dark:bg-navy-900 transition-all cursor-pointer">
-        <span class="font-mono text-[11px] font-semibold text-tealbrand-600 dark:text-tealbrand-400 block">METODA 01</span>
-        <span class="text-sm font-bold text-navy-900 dark:text-white mt-0.5 block">Sablare Gheață Carbonică</span>
-      </button>
-
-      <button type="button" onclick="switchTechTab('pardoseli')" id="tab-btn-pardoseli" class="tech-tab-btn text-left p-4 rounded-md border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-navy-900/60 hover:bg-white dark:hover:bg-navy-900 transition-all cursor-pointer">
-        <span class="font-mono text-[11px] font-semibold text-slate-400 block">METODA 02</span>
-        <span class="text-sm font-bold text-navy-900 dark:text-white mt-0.5 block">Pardoseli Industriale & ESD</span>
-      </button>
-
-      <button type="button" onclick="switchTechTab('degresare')" id="tab-btn-degresare" class="tech-tab-btn text-left p-4 rounded-md border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-navy-900/60 hover:bg-white dark:hover:bg-navy-900 transition-all cursor-pointer">
-        <span class="font-mono text-[11px] font-semibold text-slate-400 block">METODA 03</span>
-        <span class="text-sm font-bold text-navy-900 dark:text-white mt-0.5 block">Degresare & Detartrare</span>
-      </button>
-
-      <button type="button" onclick="switchTechTab('birouri')" id="tab-btn-birouri" class="tech-tab-btn text-left p-4 rounded-md border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-navy-900/60 hover:bg-white dark:hover:bg-navy-900 transition-all cursor-pointer">
-        <span class="font-mono text-[11px] font-semibold text-slate-400 block">METODA 04</span>
-        <span class="text-sm font-bold text-navy-900 dark:text-white mt-0.5 block">Mentenanță Birouri & Vitraje</span>
-      </button>
-    </div>
-
-    <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 sm:p-10">
-      <div id="tech-panel-content" class="panel-animate grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-tealbrand-50 dark:bg-tealbrand-950/50 border border-tealbrand-200/70 dark:border-tealbrand-800/60 text-tealbrand-700 dark:text-tealbrand-400 font-mono text-xs font-semibold mb-4">
-            <span>PROCEDURĂ NON-ABRAZIVĂ • FĂRĂ UMIDITATE</span>
-          </div>
-          <h3 class="text-2xl font-extrabold text-navy-900 dark:text-white mb-3">Sablare cu gheață carbonică (CO₂ solid)</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-            Curățare uscată de înaltă precizie cu peleți de dioxid de carbon solid la -78,5°C. La impact, peleții sublimează instantaneu din stare solidă în gaz, desprinzând depunerile prin șoc termic fără a afecta geometria piesei sau componentele electrice.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a href="#cerere-oferta" onclick="selectServicePreset('Echipamente / Utilaje / Sablare')" class="inline-flex items-center gap-2 bg-navy-900 dark:bg-tealbrand-600 hover:bg-navy-800 dark:hover:bg-tealbrand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors">
-              <span>Programează o probă CO₂</span>
-              <svg class="w-4 h-4"><use href="#ic-arrow-right"></use></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 rounded-md p-6 space-y-4">
-          <div>
-            <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Echipamente & Suprafețe vizate</span>
-            <p class="text-sm font-semibold text-navy-900 dark:text-slate-200 mt-1">Matrițe injecție, tablouri și panouri electrice, linii automatizate, radiatoare, filtre CNC.</p>
-          </div>
-          <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
-            <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Contaminări eliminate</span>
-            <p class="text-sm font-semibold text-navy-900 dark:text-slate-200 mt-1">Uleiuri arse, adezivi, rășini, flux de lipire, calamină, vopsea exfoliată, praf industrial.</p>
-          </div>
-          <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
-            <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Avantaj operațional</span>
-            <p class="text-sm font-semibold text-tealbrand-700 dark:text-tealbrand-400 mt-1">Zero reziduuri secundare (nisip/apă); utilajul nu necesită demontare sau timp de uscare.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="acoperire-timis" class="py-20 sm:py-24 bg-white dark:bg-navy-950 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-      <div class="reveal-item lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">03 / Logistică & Acoperire Locală</span>
-          <h2 class="text-3xl font-extrabold text-navy-900 dark:text-white tracking-tight mt-2 mb-4">
-            Prezenți în Timișoara și parcurile industriale din Timiș
-          </h2>
-          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-            Cu baza operațională în Timișoara (Str. Gheorghe Doja Nr. 21), asigurăm deplasare rapidă pentru evaluări tehnice și intervenții în toate zonele industriale și comerciale din județ.
-          </p>
-
-          <div class="mb-6">
-            <label class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-              Selectați zona obiectivului dvs. (precompletează formularul):
-            </label>
-            <div class="flex flex-wrap gap-2" id="zone-pills">
-              <button type="button" onclick="selectIndustrialZone('Timișoara - Zona Industrială Sud / Calea Șagului', '10 - 15 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Calea Șagului / Sud
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Timișoara - Zona Industrială Freidorf', '10 - 15 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Freidorf
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Giarmata / Zona Aeroport Timișoara', '20 - 25 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Giarmata / Aeroport
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Dumbrăvița / Calea Aradului', '15 - 20 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Dumbrăvița / Calea Aradului
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Ghiroda / Calea Lugojului', '15 - 20 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Ghiroda / Calea Lugojului
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Chișoda / Giroc', '10 - 15 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Chișoda / Giroc
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Săcălaz / Zona Vest', '20 - 25 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Săcălaz / Vest
-              </button>
-              <button type="button" onclick="selectIndustrialZone('Lugoj / Jud. Timiș', '50 - 60 min', this)" class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
-                Lugoj & Județ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-md p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Zonă selectată pentru ofertare:</span>
-            <span id="zone-eta-badge" class="font-mono text-xs font-semibold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-0.5 rounded-sm">Deplasare evaluare: 15-25 min</span>
-          </div>
-          <p id="selected-zone-display" class="text-sm font-bold text-navy-900 dark:text-white mb-3">Timișoara & Zona Metropolitană Timiș</p>
-          <a href="#cerere-oferta" class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-600 dark:text-tealbrand-400 hover:underline">
-            <span>Continuă cu această locație în formular</span>
-            <svg class="w-3.5 h-3.5"><use href="#ic-arrow-down"></use></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal-item lg:col-span-7">
-        <div class="w-full h-full min-h-[360px] sm:min-h-[400px] rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-navy-900 flex flex-col">
-          <div class="bg-navy-950 text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs border-b border-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 bg-tealbrand-400"></span>
-              <span class="font-semibold">Sediu CoClean (ARCO SAUBER SRL): Str. Gheorghe Doja Nr. 21, Timișoara</span>
-            </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=Strada+Gheorghe+Doja+21+Timisoara" target="_blank" rel="noopener noreferrer" class="text-tealbrand-400 hover:text-tealbrand-300 font-semibold inline-flex items-center gap-1">
-              <span>Deschide în Google Maps</span>
-              <svg class="w-3.5 h-3.5"><use href="#ic-external"></use></svg>
-            </a>
-          </div>
-          <iframe
-            title="Harta Sediu CoClean Timișoara - Str. Gheorghe Doja Nr. 21"
-            src="https://maps.google.com/maps?q=Strada%20Gheorghe%20Doja%2021,%20Timisoara,%20Romania&t=&z=13&ie=UTF8&iwloc=&output=embed"
-            class="w-full flex-1 min-h-[320px] border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="despre-noi" class="py-20 sm:py-24 bg-slate-50 dark:bg-navy-900/50 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-item max-w-2xl mb-14">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">04 / Procedură de colaborare</span>
-      <h2 class="text-3xl font-extrabold text-navy-900 dark:text-white tracking-tight mt-2">
-        Cum abordăm fiecare proiect
-      </h2>
-      <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
-        Oferta se întocmește responsabil, în urma evaluării situației reale și a stabilirii de comun acord a metodei optime cu persoana responsabilă din compania dvs.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-md p-6">
-        <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">01. ANALIZĂ</span>
-          <svg class="w-5 h-5 text-navy-900 dark:text-slate-300"><use href="#ic-list"></use></svg>
-        </div>
-        <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Evaluare la fața locului</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Identificăm tipul suprafețelor, grosimea depunerilor și restricțiile tehnice ale spațiului.
-        </p>
-      </div>
-
-      <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-md p-6">
-        <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">02. TESTARE</span>
-          <svg class="w-5 h-5 text-navy-900 dark:text-slate-300"><use href="#ic-sliders"></use></svg>
-        </div>
-        <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Probe demonstrative</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Pentru contaminări industriale sau sablare CO₂, efectuăm probe pe o zonă test pentru validarea rezultatului.
-        </p>
-      </div>
-
-      <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-md p-6">
-        <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">03. OFERTARE</span>
-          <svg class="w-5 h-5 text-navy-900 dark:text-slate-300"><use href="#ic-file"></use></svg>
-        </div>
-        <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Deviz clar & planificare</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Transmitem oferta tehnică și financiară în maximum 24h, cu intervale orare adaptate activității dvs.
-        </p>
-      </div>
-
-      <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-md p-6">
-        <div class="flex items-center justify-between mb-4">
-          <span class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">04. EXECUȚIE</span>
-          <svg class="w-5 h-5 text-navy-900 dark:text-slate-300"><use href="#ic-square-check"></use></svg>
-        </div>
-        <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">Intervenție & recepție</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Execuție punctuală cu echipă verificată intern și predarea lucrării împreună cu responsabilul desemnat.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="cerere-oferta" class="py-20 sm:py-28 bg-white dark:bg-navy-950 transition-colors duration-200">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="reveal-item text-center max-w-2xl mx-auto mb-12">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">05 / Configurator Solicitare Ofertă</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight mt-2">
-        Cere o ofertă personalizată
-      </h2>
-      <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
-        Completați detaliile de mai jos pentru a pregăti echipamentele și estimarea corectă. Răspundem în maximum 24 de ore.
-      </p>
-    </div>
-
-    <div class="reveal-item bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 sm:p-10">
-      <form id="quote-form" novalidate class="space-y-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label for="space-type" class="block text-sm font-bold text-navy-900 dark:text-white mb-2">
-              1. Tipul spațiului <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <select id="space-type" name="spaceType" required class="w-full appearance-none bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white text-sm font-medium rounded-md px-4 py-3.5 pr-10 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-                <option value="" disabled selected>Selectați tipul spațiului...</option>
-                <option value="Hală industrială / Producție">Hală industrială / Producție</option>
-                <option value="Spațiu de birouri / Comercial">Spațiu de birouri / Comercial</option>
-                <option value="Șantier / Post-constructor">Șantier / Post-constructor</option>
-                <option value="Echipamente / Utilaje / Sablare">Echipamente / Utilaje / Sablare CO₂</option>
-                <option value="Alt tip de spațiu">Alt tip de spațiu</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
-                <svg class="w-4 h-4"><use href="#ic-chevron-down"></use></svg>
-              </div>
-            </div>
-            <p id="error-space-type" class="hidden text-xs text-red-600 font-medium mt-1.5">Vă rugăm să selectați tipul spațiului.</p>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label for="area-sqm" class="block text-sm font-bold text-navy-900 dark:text-white">
-                2. Suprafața aproximativă (mp) <span class="text-red-500">*</span>
-              </label>
-              <span id="area-scale-label" class="font-mono text-[11px] font-semibold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2 py-0.5 rounded-sm">Spațiu mediu</span>
-            </div>
-            <div class="relative">
-              <input type="number" id="area-sqm" name="areaSqm" min="10" step="10" value="500" placeholder="ex: 500" required class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white font-mono text-sm font-semibold rounded-md px-4 py-3.5 pr-14 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-              <span class="absolute inset-y-0 right-0 flex items-center pr-4 font-mono text-xs font-bold text-slate-400 uppercase">mp</span>
-            </div>
-
-            <div class="mt-3">
-              <input type="range" id="area-slider" min="50" max="5000" step="50" value="500" aria-label="Slider suprafață mp" class="w-full">
-            </div>
-
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" onclick="setArea(150)" class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">150 mp</button>
-              <button type="button" onclick="setArea(500)" class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">500 mp</button>
-              <button type="button" onclick="setArea(1500)" class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">1.500 mp</button>
-              <button type="button" onclick="setArea(3500)" class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">3.500+ mp</button>
-            </div>
-            <p id="error-area-sqm" class="hidden text-xs text-red-600 font-medium mt-1.5">Introduceți suprafața aproximativă în mp.</p>
-          </div>
-        </div>
-
-        <div>
-          <label for="location" class="block text-sm font-bold text-navy-900 dark:text-white mb-2">
-            3. Localitatea / Zona industrială <span class="text-red-500">*</span>
-          </label>
-          <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-              <svg class="w-4 h-4"><use href="#ic-pin"></use></svg>
-            </div>
-            <input type="text" id="location" name="location" placeholder="ex: Timișoara, Giroc, Dumbrăvița, Ghiroda, Freidorf, Giarmata..." required class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white text-sm font-medium rounded-md pl-10 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-          </div>
-          <p id="error-location" class="hidden text-xs text-red-600 font-medium mt-1.5">Introduceți localitatea unde se află obiectivul.</p>
-        </div>
-
-        <div>
-          <span class="block text-sm font-bold text-navy-900 dark:text-white mb-3">
-            4. Frecvența dorită <span class="text-red-500">*</span>
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="cursor-pointer block">
-              <input type="radio" name="frequency" value="Intervenție ocazională / punctiformă" class="sr-only" checked>
-              <div class="radio-card-box bg-slate-50/60 dark:bg-navy-950/60 border border-slate-300 dark:border-slate-700 rounded-md p-4 transition-all hover:border-slate-400 dark:hover:border-slate-600 h-full">
-                <div class="flex items-start gap-3">
-                  <div class="radio-dot w-4 h-4 border border-slate-400 flex items-center justify-center mt-0.5 shrink-0 transition-colors"></div>
-                  <div>
-                    <span class="block text-sm font-bold text-navy-900 dark:text-white">Ocazional / Intervenție punctiformă</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Curățenie generală, post-constructor, sablare utilaje sau spălare pardoseli la cerere.</span>
-                  </div>
-                </div>
-              </div>
-            </label>
-
-            <label class="cursor-pointer block">
-              <input type="radio" name="frequency" value="Abonament de întreținere (zilnic / săptămânal / lunar)" class="sr-only">
-              <div class="radio-card-box bg-slate-50/60 dark:bg-navy-950/60 border border-slate-300 dark:border-slate-700 rounded-md p-4 transition-all hover:border-slate-400 dark:hover:border-slate-600 h-full">
-                <div class="flex items-start gap-3">
-                  <div class="radio-dot w-4 h-4 border border-slate-400 flex items-center justify-center mt-0.5 shrink-0 transition-colors"></div>
-                  <div>
-                    <span class="block text-sm font-bold text-navy-900 dark:text-white">Abonament de întreținere</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Contract recurent zilnic, săptămânal sau lunar pentru birouri și spații de producție.</span>
-                  </div>
-                </div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div class="border-t border-slate-200 dark:border-slate-800 pt-8">
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">5. Datele persoanei de contact</h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
-            <div>
-              <label for="contact-name" class="block text-sm font-semibold text-navy-900 dark:text-white mb-1.5">
-                Nume / Companie <span class="text-red-500">*</span>
-              </label>
-              <input type="text" id="contact-name" name="contactName" placeholder="ex: Andrei Popescu / SC Exemplu SRL" required class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white text-sm rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-              <p id="error-contact-name" class="hidden text-xs text-red-600 font-medium mt-1">Introduceți numele sau compania.</p>
-            </div>
-
-            <div>
-              <label for="contact-phone" class="block text-sm font-semibold text-navy-900 dark:text-white mb-1.5">
-                Telefon <span class="text-red-500">*</span>
-              </label>
-              <input type="tel" id="contact-phone" name="contactPhone" placeholder="ex: 07xx xxx xxx" required class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white font-mono text-sm rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-              <p id="error-contact-phone" class="hidden text-xs text-red-600 font-medium mt-1">Introduceți un număr de telefon valid.</p>
-            </div>
-
-            <div>
-              <label for="contact-email" class="block text-sm font-semibold text-navy-900 dark:text-white mb-1.5">
-                Email <span class="text-slate-400 font-normal">(opțional)</span>
-              </label>
-              <input type="email" id="contact-email" name="contactEmail" placeholder="nume@companie.ro" class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white text-sm rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
-            </div>
-          </div>
-
-          <div>
-            <label for="additional-details" class="block text-sm font-semibold text-navy-900 dark:text-white mb-1.5">
-              Detalii tehnice suplimentare <span class="text-slate-400 font-normal">(opțional)</span>
-            </label>
-            <textarea id="additional-details" name="additionalDetails" rows="3" placeholder="Tipul pardoselii (beton, epoxidică, ESD, mochetă), utilajele vizate, natura depunerilor sau intervalul orar preferat..." class="w-full bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-navy-900 dark:text-white text-sm rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all"></textarea>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <button type="submit" class="w-full bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-base sm:text-lg py-4 px-8 rounded-md shadow-sm transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]">
-            <span>Trimite cererea de ofertă</span>
-            <svg class="w-5 h-5"><use href="#ic-send"></use></svg>
-          </button>
-          <p class="text-center text-xs text-slate-500 dark:text-slate-400 mt-3 flex items-center justify-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-tealbrand-600 dark:text-tealbrand-400"><use href="#ic-lock"></use></svg>
-            <span>Informațiile sunt confidențiale. Răspuns garantat în maximum 24 de ore.</span>
-          </p>
-        </div>
-      </form>
-
-      <div id="quote-confirmation" class="hidden panel-animate">
-        <div class="bg-tealbrand-50/70 dark:bg-tealbrand-950/30 border border-tealbrand-600/30 rounded-md p-6 sm:p-8">
-          <div class="flex items-start gap-4 mb-6">
-            <div class="w-11 h-11 rounded-md bg-tealbrand-600 text-white flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6"><use href="#ic-check-circle"></use></svg>
-            </div>
-            <div>
-              <span class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 uppercase">Solicitare pregătită</span>
-              <h3 class="text-xl font-extrabold text-navy-900 dark:text-white mt-0.5">Cererea dvs. de ofertă a fost înregistrată!</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                Un specialist <strong>CoClean (ARCO SAUBER SRL)</strong> va analiza datele de mai jos și vă va contacta telefonic în maximum <strong>24 de ore</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800 rounded-md p-5 mb-6 space-y-3 text-sm">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2">Fișa solicitării</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Tip spațiu:</span>
-                <span id="summary-space" class="font-bold text-navy-900 dark:text-white"></span>
-              </div>
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Suprafață estimată:</span>
-                <span id="summary-area" class="font-mono font-bold text-navy-900 dark:text-white"></span>
-              </div>
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Localitate / Zonă:</span>
-                <span id="summary-location" class="font-bold text-navy-900 dark:text-white"></span>
-              </div>
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Frecvență dorită:</span>
-                <span id="summary-frequency" class="font-bold text-navy-900 dark:text-white"></span>
-              </div>
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Solicitant:</span>
-                <span id="summary-name" class="font-bold text-navy-900 dark:text-white"></span>
-              </div>
-              <div>
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Telefon contact:</span>
-                <span id="summary-phone" class="font-mono font-bold text-navy-900 dark:text-white"></span>
-              </div>
-            </div>
-            <div id="summary-details-wrapper" class="pt-2.5 border-t border-slate-100 dark:border-slate-800 hidden">
-              <span class="text-slate-500 dark:text-slate-400 block text-xs">Detalii tehnice:</span>
-              <span id="summary-details" class="text-slate-700 dark:text-slate-300"></span>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm py-3.5 px-5 rounded-md transition-colors">
-              <svg class="w-4 h-4"><use href="#ic-send"></use></svg>
-              <span>Trimite direct pe WhatsApp (0763 520 744)</span>
-            </a>
-            <button type="button" id="copy-summary-btn" class="inline-flex items-center justify-center gap-2 bg-white dark:bg-navy-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-navy-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm py-3.5 px-4 rounded-md transition-colors cursor-pointer">
-              <svg class="w-4 h-4"><use href="#ic-copy"></use></svg>
-              <span id="copy-btn-text">Copiază fișa</span>
-            </button>
-            <button type="button" id="new-quote-btn" class="inline-flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-white font-medium text-sm py-3 px-3 rounded-md transition-colors cursor-pointer">
-              <span>Editează</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact" class="bg-navy-950 text-slate-300 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
-      <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-9 h-9 rounded-md bg-tealbrand-600 flex items-center justify-center text-white">
-            <svg class="w-5 h-5"><use href="#ic-mark"></use></svg>
-          </div>
-          <div>
-            <span class="text-lg font-extrabold text-white block leading-none">CoClean</span>
-            <span class="font-mono text-[11px] font-medium text-slate-400 uppercase tracking-wider">ARCO SAUBER SRL</span>
-          </div>
-        </div>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Servicii profesionale de curățenie industrială, sablare cu gheață carbonică și întreținere comercială în Timișoara și județul Timiș.
-        </p>
-      </div>
-
-      <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Sediu & Identificare</h4>
-        <ul class="space-y-3 text-sm">
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-tealbrand-500 shrink-0 mt-1"><use href="#ic-pin"></use></svg>
-            <span>Str. Gheorghe Doja Nr. 21,<br>Timișoara, Jud. Timiș</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-tealbrand-500 shrink-0 mt-1"><use href="#ic-building"></use></svg>
-            <span>Operator: <strong>ARCO SAUBER SRL</strong></span>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Contact Direct</h4>
-        <ul class="space-y-3 text-sm">
-          <li>
-            <a href="tel:0763520744" class="inline-flex items-center gap-2.5 text-white font-mono font-bold text-base hover:text-tealbrand-400 transition-colors">
-              <svg class="w-4 h-4 text-tealbrand-500"><use href="#ic-phone"></use></svg>
-              <span>0763 520 744</span>
-            </a>
-          </li>
-          <li>
-            <a href="mailto:cocleantm@gmail.com" class="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
-              <svg class="w-4 h-4 text-tealbrand-500"><use href="#ic-mail"></use></svg>
-              <span>cocleantm@gmail.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/CoCleanTM/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
-              <svg class="w-4 h-4 text-tealbrand-500"><use href="#ic-external"></use></svg>
-              <span>facebook.com/CoCleanTM</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Evaluare & Ofertare</h4>
-        <p class="text-sm text-slate-400 mb-4">
-          Solicitați o evaluare tehnică la fața locului sau o ofertă personalizată în 24h.
-        </p>
-        <a href="#cerere-oferta" class="inline-flex items-center justify-center gap-2 w-full bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold py-3 px-4 rounded-md transition-colors">
-          <span>Cere o ofertă</span>
-          <svg class="w-4 h-4"><use href="#ic-arrow-up-right"></use></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-      <p>&copy; <span id="current-year"></span> CoClean — ARCO SAUBER SRL Timișoara. Toate drepturile rezervate.</p>
-      <div class="flex flex-wrap items-center gap-6">
-        <a href="#servicii" class="hover:text-slate-300 transition-colors">Servicii</a>
-        <a href="#tehnologii" class="hover:text-slate-300 transition-colors">Tehnologii</a>
-        <a href="#acoperire-timis" class="hover:text-slate-300 transition-colors">Hartă</a>
-        <a href="#cerere-oferta" class="hover:text-slate-300 transition-colors">Cere o ofertă</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<a href="https://wa.me/40763520744?text=Bun%C4%83%20ziua%20CoClean!%20Doresc%20informa%C8%9Bii%20pentru%20o%20ofert%C4%83%20de%20cur%C4%83%C8%9Benie."
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contact rapid pe WhatsApp"
-   class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 group flex items-center gap-2 bg-navy-900 dark:bg-slate-900 hover:bg-[#15803D] text-white px-3.5 py-2.5 rounded-md shadow-lg border border-slate-700 transition-all duration-200">
-  <svg class="w-4 h-4 text-tealbrand-400 group-hover:text-white transition-colors"><use href="#ic-message"></use></svg>
-  <span class="text-xs font-semibold tracking-wide">WhatsApp</span>
-</a>
-
-<script>
-document.getElementById('current-year').textContent = new Date().getFullYear();
-
-function toggleTheme() {
-  var html = document.documentElement;
-  var isDark = html.classList.toggle('dark');
-  try {
-    localStorage.setItem('coclean-theme', isDark ? 'dark' : 'light');
-  } catch (e) {}
-}
-document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
-document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
-
-(function initScrollReveal() {
-  var items = document.querySelectorAll('.reveal-item');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach(function(el) { el.classList.add('is-visible'); });
-    return;
-  }
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  </script>
+  <style>
+    :root {
+      --ease-industrial: cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    .hazard-stripe {
+      height: 4px;
+      background-image: repeating-linear-gradient(-45deg,
+          #F59E0B,
+          #F59E0B 10px,
+          #11161D 10px,
+          #11161D 20px);
+    }
+
+    .interactive-card {
+      transition: transform 0.32s var(--ease-industrial), border-color 0.25s ease, box-shadow 0.32s var(--ease-industrial);
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease-industrial), transform 0.55s var(--ease-industrial);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroEnter 0.6s var(--ease-industrial) forwards;
+    }
+
+    .hero-delay-1 {
+      animation-delay: 0.05s;
+    }
+
+    .hero-delay-2 {
+      animation-delay: 0.12s;
+    }
+
+    .hero-delay-3 {
+      animation-delay: 0.19s;
+    }
+
+    .hero-delay-4 {
+      animation-delay: 0.26s;
+    }
+
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
+    }
+
+    @keyframes panelSwap {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-animate {
+      animation: panelSwap 0.3s var(--ease-industrial) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .reveal-item,
+      .hero-stagger,
+      .panel-animate {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    input[type="radio"]:checked+.radio-card-box {
+      border-color: #0D9488;
+      box-shadow: 0 0 0 1px #0D9488;
+    }
+
+    input[type="radio"]:checked+.radio-card-box .radio-dot {
+      border-color: #0D9488;
+      background-color: #0D9488;
+    }
+
+    input[type="radio"]:checked+.radio-card-box .radio-dot::after {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #CBD5E1;
+      height: 6px;
+    }
+
+    .dark input[type="range"]::-webkit-slider-runnable-track {
+      background: #27303F;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #0D9488;
+      height: 16px;
+      width: 16px;
+      border: 2px solid #ffffff;
+    }
+
+    .dark input[type="range"]::-webkit-slider-thumb {
+      border-color: #11161D;
+    }
+
+    .facility-hotspot {
+      transition: transform 0.2s var(--ease-industrial), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .facility-hotspot:hover,
+    .facility-hotspot.is-active {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-white dark:bg-iron-950 text-slate-800 dark:text-slate-200 antialiased selection:bg-tealbrand-600 selection:text-white transition-colors duration-200">
+
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="ic-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M4 5h16M4 12h12M4 19h16" />
+      <rect x="17" y="10.5" width="3" height="3" />
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
+      stroke-linejoin="miter">
+      <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+      <rect x="10" y="7.5" width="4" height="4" />
+    </symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path
+        d="M6 4h4l1.5 4.5-2 1.8a13 13 0 0 0 6.2 6.2l1.8-2L22 14.5V19a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-1z" />
+    </symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="3" y="5" width="18" height="14" />
+      <path d="M3 7l9 6 9-6" />
+    </symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </symbol>
+    <symbol id="ic-arrow-down-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M6 6l12 12M18 9v9H9" />
+    </symbol>
+    <symbol id="ic-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M7 17L17 7M9 7h8v8" />
+    </symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
+      stroke-linejoin="miter">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
+      stroke-linejoin="miter">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
+      stroke-linejoin="miter">
+      <circle cx="12" cy="12" r="4" />
+      <path
+        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" />
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M5 12.5l4.5 4.5L19 7" />
+    </symbol>
+    <symbol id="ic-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M8 12.5l3 3 5-6" />
+    </symbol>
+    <symbol id="ic-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M4 17a8 8 0 1 1 16 0" />
+      <path d="M12 13l4-4" />
+      <rect x="10.5" y="12.5" width="3" height="3" />
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M12 3l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z" />
+      <path d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M12 7v5l3.5 2" />
+    </symbol>
+    <symbol id="ic-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M3 20V10l6 4V10l6 4V5h6v15H3z" />
+      <path d="M7 17h2M12 17h2M17 17h2" />
+    </symbol>
+    <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="4" y="3" width="16" height="18" />
+      <path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3" />
+    </symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M12 4l9 5-9 5-9-5 9-5z" />
+      <path d="M3 13l9 5 9-5" />
+      <path d="M3 17l9 5 9-5" />
+    </symbol>
+    <symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M14 4h6v6M20 4l-9 9" />
+      <path d="M18 13v7H4V6h7" />
+    </symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
+      stroke-linejoin="miter">
+      <path d="M21 3L3 10.5l7.5 3 3 7.5L21 3z" />
+      <path d="M10.5 13.5L21 3" />
+    </symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="5" y="11" width="14" height="10" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="8" y="8" width="12" height="12" />
+      <path d="M16 8V4H4v12h4" />
+    </symbol>
+    <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M4 4h16v12H8l-4 4V4z" />
+    </symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1" />
+    </symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M4 7h16M4 17h16" />
+      <rect x="7" y="5" width="3" height="4" />
+      <rect x="14" y="15" width="3" height="4" />
+    </symbol>
+    <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M6 3h9l4 4v14H6V3z" />
+      <path d="M15 3v4h4M9 12h6M9 16h4" />
+    </symbol>
+    <symbol id="ic-square-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="square" stroke-linejoin="miter">
+      <rect x="4" y="4" width="16" height="16" />
+      <path d="M8 12l2.5 2.5L16 9" />
+    </symbol>
+  </svg>
+
+  <div class="hazard-stripe w-full"></div>
+
+  <div class="bg-iron-950 text-slate-300 text-xs border-b border-slate-800/90">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-mono text-slate-400">UNITATE OPERAȚIONALĂ: <strong class="text-signal-400 font-semibold">ARCO
+            SAUBER SRL</strong></span>
+        <span class="hidden sm:inline text-slate-700">/</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-tealbrand-400 shrink-0">
+            <use href="#ic-pin"></use>
+          </svg>
+          <span>Str. Gheorghe Doja Nr. 21, Timișoara</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline text-slate-400">Evaluare și probe tehnice în teren</span>
+        <a href="mailto:cocleantm@gmail.com"
+          class="hover:text-white transition-colors font-mono font-medium">cocleantm@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header
+    class="sticky top-0 z-40 w-full bg-white/95 dark:bg-iron-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-18 sm:h-20">
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div
+            class="w-9 h-9 rounded-sm bg-iron-900 dark:bg-signal-500 text-white dark:text-iron-950 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <svg class="w-5 h-5">
+              <use href="#ic-mark"></use>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="text-xl font-extrabold tracking-tight text-iron-950 dark:text-white leading-none">CoClean</span>
+            <span
+              class="text-[10px] font-mono font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase mt-1">Industrial
+              Facility & Tech</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7">
+          <a href="#servicii"
+            class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-iron-950 dark:hover:text-white transition-colors">Servicii</a>
+          <a href="#atelier-interactiv"
+            class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-iron-950 dark:hover:text-white transition-colors">Inspecție
+            Hală</a>
+          <a href="#tehnologii"
+            class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-iron-950 dark:hover:text-white transition-colors">Protocoale</a>
+          <a href="#acoperire-timis"
+            class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-iron-950 dark:hover:text-white transition-colors">Hartă
+            Timiș</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button type="button" id="theme-toggle-desktop" aria-label="Comută tema dark/light"
+            title="Comută tema dark/light"
+            class="p-2.5 rounded-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-iron-850 text-slate-700 dark:text-slate-200 hover:border-signal-500 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 hidden dark:block">
+              <use href="#ic-sun"></use>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden">
+              <use href="#ic-moon"></use>
+            </svg>
+          </button>
+
+          <a href="tel:0763520744"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-iron-950 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors px-3 py-2 rounded-sm">
+            <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400">
+              <use href="#ic-phone"></use>
+            </svg>
+            <span class="font-mono">0763 520 744</span>
+          </a>
+
+          <a href="#cerere-oferta"
+            class="inline-flex items-center justify-center gap-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-bold px-5 py-2.5 rounded-sm transition-all active:scale-[0.98]">
+            <span>Cere o ofertă</span>
+            <svg class="w-4 h-4">
+              <use href="#ic-arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <button type="button" id="theme-toggle-mobile" aria-label="Comută tema dark/light"
+            class="p-2.5 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-iron-850 border border-slate-200 dark:border-slate-700 rounded-sm transition-colors">
+            <svg class="w-4 h-4 hidden dark:block">
+              <use href="#ic-sun"></use>
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden">
+              <use href="#ic-moon"></use>
+            </svg>
+          </button>
+          <a href="tel:0763520744" aria-label="Sună acum"
+            class="p-2.5 text-iron-950 dark:text-white bg-slate-100 dark:bg-iron-850 border border-slate-200 dark:border-slate-700 rounded-sm transition-colors">
+            <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400">
+              <use href="#ic-phone"></use>
+            </svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Meniu" aria-expanded="false"
+            class="p-2.5 text-slate-700 dark:text-slate-200 hover:text-iron-950 dark:hover:text-white bg-slate-100 dark:bg-iron-850 border border-slate-200 dark:border-slate-700 rounded-sm focus:outline-none">
+            <svg id="menu-icon-open" class="w-4 h-4 block">
+              <use href="#ic-menu"></use>
+            </svg>
+            <svg id="menu-icon-close" class="w-4 h-4 hidden">
+              <use href="#ic-close"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu"
+      class="hidden md:hidden bg-white dark:bg-iron-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+      <a href="#servicii"
+        class="mobile-nav-link block px-3 py-2.5 rounded-sm text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-iron-850">Servicii</a>
+      <a href="#atelier-interactiv"
+        class="mobile-nav-link block px-3 py-2.5 rounded-sm text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-iron-850">Inspecție
+        Hală</a>
+      <a href="#tehnologii"
+        class="mobile-nav-link block px-3 py-2.5 rounded-sm text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-iron-850">Protocoale</a>
+      <a href="#acoperire-timis"
+        class="mobile-nav-link block px-3 py-2.5 rounded-sm text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-iron-850">Hartă
+        Timiș</a>
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
+        <a href="#cerere-oferta"
+          class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold py-3 rounded-sm">
+          <span>Cere o ofertă</span>
+          <svg class="w-4 h-4">
+            <use href="#ic-arrow-right"></use>
+          </svg>
+        </a>
+        <a href="tel:0763520744"
+          class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-iron-850 text-iron-950 dark:text-white font-semibold py-2.5 rounded-sm">
+          <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400">
+            <use href="#ic-phone"></use>
+          </svg>
+          <span class="font-mono">0763 520 744</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section
+    class="bg-slate-50 dark:bg-iron-900/70 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div
+            class="hero-stagger inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-700 mb-6">
+            <span class="w-2 h-2 bg-signal-500"></span>
+            <span
+              class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Timișoara
+              & Parcurile Industriale Timiș</span>
+          </div>
+
+          <h1
+            class="hero-stagger hero-delay-1 text-3xl sm:text-5xl font-extrabold text-iron-950 dark:text-white tracking-tight leading-[1.1] mb-5">
+            Curățenie industrială, comercială și mentenanță tehnică.
+          </h1>
+
+          <p
+            class="hero-stagger hero-delay-2 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed mb-8 max-w-2xl">
+            Intervenții mecanizate, sablare cu gheață carbonică și întreținere periodică pentru hale de producție,
+            depozite logistice și clădiri de birouri. Evaluare și probe la fața locului.
+          </p>
+
+          <div class="hero-stagger hero-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
+            <a href="#cerere-oferta"
+              class="inline-flex items-center justify-center gap-3 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-base sm:text-lg font-bold px-8 py-4 rounded-sm transition-all active:scale-[0.99]">
+              <span>Cere o ofertă</span>
+              <svg class="w-5 h-5">
+                <use href="#ic-arrow-down-right"></use>
+              </svg>
+            </a>
+
+            <a href="tel:0763520744"
+              class="inline-flex items-center justify-center gap-3 bg-white dark:bg-iron-950 hover:bg-slate-100 dark:hover:bg-iron-850 text-iron-950 dark:text-white border border-slate-300 dark:border-slate-700 text-base font-semibold px-6 py-4 rounded-sm transition-colors">
+              <svg class="w-5 h-5 text-tealbrand-600 dark:text-tealbrand-400">
+                <use href="#ic-phone"></use>
+              </svg>
+              <span class="font-mono">0763 520 744</span>
+            </a>
+          </div>
+
+          <div
+            class="hero-stagger hero-delay-4 grid grid-cols-1 sm:grid-cols-3 gap-5 pt-7 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-start gap-3">
+              <div
+                class="p-2 rounded-sm bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
+                <svg class="w-4 h-4">
+                  <use href="#ic-gauge"></use>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-iron-950 dark:text-white">Probe reale la obiectiv</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Testăm metoda pe suprafața
+                  dvs. înainte de ofertare.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="p-2 rounded-sm bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
+                <svg class="w-4 h-4">
+                  <use href="#ic-shield"></use>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-iron-950 dark:text-white">Echipă verificată intern</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Personal selectat prin
+                  interviu direct, instruit SSM.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="p-2 rounded-sm bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-700 text-tealbrand-600 dark:text-tealbrand-400 shrink-0">
+                <svg class="w-4 h-4">
+                  <use href="#ic-clock"></use>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-iron-950 dark:text-white">Răspuns în max. 24h</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Program adaptat
+                  schimburilor de producție.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stagger hero-delay-2 lg:col-span-5">
+          <div class="bg-iron-950 border border-slate-300 dark:border-slate-700 rounded-sm overflow-hidden shadow-md">
+            <div
+              class="px-4 py-2.5 bg-iron-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-300 flex items-center gap-2">
+                <span class="w-2 h-2 bg-tealbrand-400"></span>
+                <span>HALĂ PRODUCȚIE & UTILAJE</span>
+              </span>
+              <span class="text-signal-400">ZONA INDUSTRIALĂ</span>
+            </div>
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-900">
+              <img src="a.jpg" alt="Hală industrială de producție, tubulatură de exhaustare și echipamente tehnice"
+                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]">
+            </div>
+            <div
+              class="px-4 py-3 bg-iron-950 text-slate-300 text-xs flex items-center justify-between gap-2 border-t border-slate-800">
+              <span>Pardoseli industriale, hote/tubulatură, utilaje & posturi de lucru</span>
+              <a href="#atelier-interactiv"
+                class="font-mono font-semibold text-tealbrand-400 hover:text-tealbrand-300 shrink-0">Inspectează →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atelier-interactiv"
+    class="py-18 sm:py-24 bg-white dark:bg-iron-950 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-signal-600 dark:text-signal-400">01 /
+            Inspecție Interactivă de Obiectiv</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2">
+            Explorează zonele critice dintr-o hală industrială
+          </h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+          Selectează un punct de inspecție direct pe imagine sau din butoanele de mai jos pentru a vedea protocolul
+          recomandat.
+        </p>
+      </div>
+
+      <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <div
+            class="relative rounded-sm overflow-hidden border border-slate-300 dark:border-slate-700 bg-iron-950 select-none">
+            <img src="a.jpg" alt="Schemă vizuală hală de producție cu puncte de inspecție tehnică"
+              class="w-full h-auto block object-cover">
+
+            <button type="button" onclick="inspectZone('ducting', this)"
+              aria-label="Inspectează tubulatura și hota de exhaustare"
+              class="facility-hotspot is-active absolute left-[46%] top-[34%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-signal-500 text-iron-950 font-mono text-xs font-bold border-2 border-iron-950 shadow-md flex items-center justify-center cursor-pointer">
+              01
+            </button>
+
+            <button type="button" onclick="inspectZone('machinery', this)"
+              aria-label="Inspectează utilajele și echipamentele din prim-plan"
+              class="facility-hotspot absolute left-[56%] top-[72%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-tealbrand-600 text-white font-mono text-xs font-bold border-2 border-white shadow-md flex items-center justify-center cursor-pointer">
+              02
+            </button>
+
+            <button type="button" onclick="inspectZone('flooring', this)"
+              aria-label="Inspectează pardoseala industrială"
+              class="facility-hotspot absolute left-[28%] top-[78%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-tealbrand-600 text-white font-mono text-xs font-bold border-2 border-white shadow-md flex items-center justify-center cursor-pointer">
+              03
+            </button>
+
+            <button type="button" onclick="inspectZone('workstations', this)"
+              aria-label="Inspectează posturile de lucru și dulapurile tehnice"
+              class="facility-hotspot absolute left-[72%] top-[62%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-sm bg-tealbrand-600 text-white font-mono text-xs font-bold border-2 border-white shadow-md flex items-center justify-center cursor-pointer">
+              04
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <button type="button" onclick="inspectZone('ducting')"
+              class="p-2.5 text-left rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-iron-900 hover:border-signal-500 transition-colors cursor-pointer">
+              <span class="font-mono text-[11px] font-bold text-signal-600 dark:text-signal-400 block">PUNCT 01</span>
+              <span class="text-xs font-bold text-iron-950 dark:text-white">Hote & Tubulatură</span>
+            </button>
+            <button type="button" onclick="inspectZone('machinery')"
+              class="p-2.5 text-left rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-iron-900 hover:border-tealbrand-600 transition-colors cursor-pointer">
+              <span class="font-mono text-[11px] font-bold text-tealbrand-600 dark:text-tealbrand-400 block">PUNCT
+                02</span>
+              <span class="text-xs font-bold text-iron-950 dark:text-white">Utilaje & Role</span>
+            </button>
+            <button type="button" onclick="inspectZone('flooring')"
+              class="p-2.5 text-left rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-iron-900 hover:border-tealbrand-600 transition-colors cursor-pointer">
+              <span class="font-mono text-[11px] font-bold text-tealbrand-600 dark:text-tealbrand-400 block">PUNCT
+                03</span>
+              <span class="text-xs font-bold text-iron-950 dark:text-white">Pardoseală Hală</span>
+            </button>
+            <button type="button" onclick="inspectZone('workstations')"
+              class="p-2.5 text-left rounded-sm border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-iron-900 hover:border-tealbrand-600 transition-colors cursor-pointer">
+              <span class="font-mono text-[11px] font-bold text-tealbrand-600 dark:text-tealbrand-400 block">PUNCT
+                04</span>
+              <span class="text-xs font-bold text-iron-950 dark:text-white">Posturi & Dulapuri</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div id="inspection-card"
+            class="panel-animate bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <span id="insp-code"
+                class="font-mono text-xs font-bold px-2.5 py-1 rounded-sm bg-signal-500 text-iron-950">ZONA 01 • LA
+                ÎNĂLȚIME</span>
+              <span class="font-mono text-xs text-slate-400">PROTOCOL TEHNIC</span>
+            </div>
+            <h3 id="insp-title" class="text-xl sm:text-2xl font-extrabold text-iron-950 dark:text-white mb-3">
+              Tubulatură de ventilație, exhaustare și hote industriale
+            </h3>
+            <p id="insp-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Depunerile de particule fine, aerosoli sau grăsimi din interiorul și exteriorul tubulaturii reduc debitul
+              de aer și cresc riscul de acumulare termică. Intervenim controlat la înălțime, cu echipamente dedicate și
+              protecție a zonelor inferioare.
+            </p>
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mb-6 space-y-2 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Metodă recomandată:</span>
+                <span id="insp-method" class="font-mono font-semibold text-iron-950 dark:text-white text-right">Curățare
+                  la înălțime + degresare</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Categorie formular:</span>
+                <span id="insp-category-label"
+                  class="font-mono font-semibold text-tealbrand-700 dark:text-tealbrand-400 text-right">Hală industrială
+                  / Producție</span>
+              </div>
+            </div>
+            <a id="insp-cta" href="#cerere-oferta" onclick="selectServicePreset('Hală industrială / Producție')"
+              class="w-full inline-flex items-center justify-center gap-2 bg-iron-950 dark:bg-tealbrand-600 hover:bg-iron-850 dark:hover:bg-tealbrand-700 text-white text-sm font-bold py-3.5 px-5 rounded-sm transition-colors">
+              <span>Solicită intervenție pentru această zonă</span>
+              <svg class="w-4 h-4">
+                <use href="#ic-arrow-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicii"
+    class="py-20 sm:py-24 bg-slate-50 dark:bg-iron-900/50 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="max-w-2xl">
+          <span
+            class="font-mono text-xs font-bold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">02
+            / Domenii de activitate</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2">
+            Servicii structurate pentru medii profesionale
+          </h2>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
+          Fiecare pachet este calibrat după tipul de spațiu, gradul de contaminare și programul de lucru.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div
+          class="reveal-item interactive-card bg-white dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div
+                class="w-11 h-11 rounded-sm bg-iron-950 dark:bg-iron-850 text-signal-400 border border-slate-800 flex items-center justify-center">
+                <svg class="w-5 h-5">
+                  <use href="#ic-factory"></use>
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-semibold text-slate-400">SRV-01</span>
+            </div>
+            <h3 class="text-xl font-bold text-iron-950 dark:text-white mb-3">Curățenie industrială</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              Spălare mecanizată pardoseli, degresare, curățare la înălțime și post-constructor pentru spații de
+              producție și logistică.
+            </p>
+
+            <ul
+              class="space-y-3 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-6">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Spălare mecanizată pardoseli industriale și <strong
+                    class="text-iron-950 dark:text-white">pardoseli ESD</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Degresare linii de producție, utilaje și echipamente tehnice</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Curățare la înălțime (structuri, tubulatură ventilație, corpuri iluminat)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Curățenie <strong class="text-iron-950 dark:text-white">post-constructor</strong> și detartrare
+                  instalații răcire</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <a href="#cerere-oferta" onclick="selectServicePreset('Hală industrială / Producție')"
+              class="inline-flex items-center justify-between w-full text-sm font-bold text-iron-950 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors group">
+              <span>Preselectează în formular</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform">
+                <use href="#ic-arrow-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="reveal-item interactive-card bg-white dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div
+                class="w-11 h-11 rounded-sm bg-iron-900 dark:bg-iron-850 text-tealbrand-400 border border-slate-800 flex items-center justify-center">
+                <svg class="w-5 h-5">
+                  <use href="#ic-building"></use>
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-semibold text-slate-400">SRV-02</span>
+            </div>
+            <h3 class="text-xl font-bold text-iron-950 dark:text-white mb-3">Curățenie comercială și birouri</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+              Întreținere zilnică sau săptămânală, spălare geamuri și curățare mochetă pentru sedii de firme și spații
+              comerciale.
+            </p>
+
+            <ul
+              class="space-y-3 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-6">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Întreținere zilnică sau săptămânală pe bază de abonament</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Curățare geamuri, vitrine și suprafețe vitrate interioare/exterioare</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Spălare mochetă, scaune de birou și tapițerii</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-tealbrand-600 dark:text-tealbrand-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Igienizare grupuri sanitare, recepții și săli de ședințe</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <a href="#cerere-oferta" onclick="selectServicePreset('Spațiu de birouri / Comercial')"
+              class="inline-flex items-center justify-between w-full text-sm font-bold text-iron-950 dark:text-white hover:text-tealbrand-600 dark:hover:text-tealbrand-400 transition-colors group">
+              <span>Preselectează în formular</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform">
+                <use href="#ic-arrow-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="reveal-item interactive-card bg-iron-950 text-white border border-slate-800 rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-sm bg-tealbrand-600 text-white flex items-center justify-center">
+                <svg class="w-5 h-5">
+                  <use href="#ic-layers"></use>
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-semibold text-signal-400">SRV-03</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Servicii speciale pentru clienți</h3>
+            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+              Sablare cu gheață carbonică, igienizare în industria alimentară și decapări tehnice pentru depuneri
+              dificile.
+            </p>
+
+            <ul class="space-y-3 text-sm text-slate-200 border-t border-slate-800 pt-6">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-signal-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span><strong class="text-white">Sablare gheață carbonică</strong> (matrițe, panouri electrice, role,
+                  radiatoare)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-signal-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Curățenie și igienizare pentru <strong class="text-white">industria alimentară</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-signal-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Decapări suprafețe dure (rugină, calcar, adezivi, rășini, flux, calamină)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-signal-400 shrink-0 mt-1">
+                  <use href="#ic-check"></use>
+                </svg>
+                <span>Colmatări instalații scurgere și curățare motoare / utilaje agricole</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-slate-800">
+            <a href="#cerere-oferta" onclick="selectServicePreset('Echipamente / Utilaje / Sablare')"
+              class="inline-flex items-center justify-between w-full text-sm font-bold text-signal-400 hover:text-signal-300 transition-colors group">
+              <span>Programează probă tehnică</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform">
+                <use href="#ic-arrow-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tehnologii"
+    class="py-20 sm:py-24 bg-white dark:bg-iron-950 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item max-w-2xl mb-10">
+        <span
+          class="font-mono text-xs font-bold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">03 /
+          Specificații & Protocoale</span>
+        <h2 class="text-3xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2">
+          Comparație rapidă a metodelor de lucru
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+          Comută între protocoalele tehnice pentru a verifica aplicabilitatea pe utilaje, pardoseli sau spații de
+          birouri.
+        </p>
+      </div>
+
+      <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
+        <button type="button" onclick="switchTechTab('co2')" id="tab-btn-co2"
+          class="tech-tab-btn text-left p-4 rounded-sm border-2 border-tealbrand-600 bg-slate-50 dark:bg-iron-900 transition-all cursor-pointer">
+          <span class="font-mono text-[11px] font-bold text-tealbrand-600 dark:text-tealbrand-400 block">PROT-01</span>
+          <span class="text-sm font-bold text-iron-950 dark:text-white mt-0.5 block">Sablare Gheață Carbonică</span>
+        </button>
+
+        <button type="button" onclick="switchTechTab('pardoseli')" id="tab-btn-pardoseli"
+          class="tech-tab-btn text-left p-4 rounded-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-iron-900/60 hover:bg-slate-50 dark:hover:bg-iron-900 transition-all cursor-pointer">
+          <span class="font-mono text-[11px] font-bold text-slate-400 block">PROT-02</span>
+          <span class="text-sm font-bold text-iron-950 dark:text-white mt-0.5 block">Pardoseli Industriale & ESD</span>
+        </button>
+
+        <button type="button" onclick="switchTechTab('degresare')" id="tab-btn-degresare"
+          class="tech-tab-btn text-left p-4 rounded-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-iron-900/60 hover:bg-slate-50 dark:hover:bg-iron-900 transition-all cursor-pointer">
+          <span class="font-mono text-[11px] font-bold text-slate-400 block">PROT-03</span>
+          <span class="text-sm font-bold text-iron-950 dark:text-white mt-0.5 block">Degresare & Detartrare</span>
+        </button>
+
+        <button type="button" onclick="switchTechTab('birouri')" id="tab-btn-birouri"
+          class="tech-tab-btn text-left p-4 rounded-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-iron-900/60 hover:bg-slate-50 dark:hover:bg-iron-900 transition-all cursor-pointer">
+          <span class="font-mono text-[11px] font-bold text-slate-400 block">PROT-04</span>
+          <span class="text-sm font-bold text-iron-950 dark:text-white mt-0.5 block">Mentenanță Birouri & Vitraje</span>
+        </button>
+      </div>
+
+      <div
+        class="reveal-item bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6 sm:p-10">
+        <div id="tech-panel-content" class="panel-animate grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-tealbrand-50 dark:bg-tealbrand-950/60 border border-tealbrand-200/70 dark:border-tealbrand-800/60 text-tealbrand-700 dark:text-tealbrand-400 font-mono text-xs font-semibold mb-4">
+              <span>CURĂȚARE USCATĂ • FĂRĂ REZIDUURI SECUNDARE</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-iron-950 dark:text-white mb-3">Sablare cu gheață carbonică (CO₂
+              solid)</h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              Peleții de CO₂ la -78,5°C desprind contaminanții prin șoc termic și sublimare instantanee, fără abrazivi
+              tradiționali și fără apă. Ideal pentru componente sensibile sau linii care necesită repornire rapidă.
+            </p>
+            <a href="#cerere-oferta" onclick="selectServicePreset('Echipamente / Utilaje / Sablare')"
+              class="inline-flex items-center gap-2 bg-iron-950 dark:bg-tealbrand-600 hover:bg-iron-850 dark:hover:bg-tealbrand-700 text-white text-sm font-bold px-5 py-2.5 rounded-sm transition-colors">
+              <span>Programează o probă CO₂</span>
+              <svg class="w-4 h-4">
+                <use href="#ic-arrow-right"></use>
+              </svg>
+            </a>
+          </div>
+
+          <div
+            class="lg:col-span-5 bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-800 rounded-sm p-6 space-y-4">
+            <div>
+              <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Suprafețe &
+                Echipamente</span>
+              <p class="text-sm font-semibold text-iron-950 dark:text-slate-200 mt-1">Matrițe injecție, panouri
+                electrice, role, radiatoare, filtre CNC.</p>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Contaminări vizate</span>
+              <p class="text-sm font-semibold text-iron-950 dark:text-slate-200 mt-1">Uleiuri arse, adezivi, rășini,
+                flux, calamină, depuneri tehnice.</p>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Avantaj operațional</span>
+              <p class="text-sm font-semibold text-tealbrand-700 dark:text-tealbrand-400 mt-1">Fără umiditate și fără
+                deșeuri abrazive de colectat după sablare.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="acoperire-timis"
+    class="py-20 sm:py-24 bg-slate-50 dark:bg-iron-900/50 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div class="reveal-item lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span
+              class="font-mono text-xs font-bold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">04
+              / Acoperire Locală & Hartă</span>
+            <h2 class="text-3xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2 mb-4">
+              Intervenții în Timișoara și județul Timiș
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+              Operăm din Timișoara (Str. Gheorghe Doja Nr. 21) pentru evaluări tehnice, probe și lucrări programate în
+              zonele industriale și periurbane.
+            </p>
+
+            <div class="mb-6">
+              <label
+                class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                Selectează zona (completează automat formularul):
+              </label>
+              <div class="flex flex-wrap gap-2" id="zone-pills">
+                <button type="button"
+                  onclick="selectIndustrialZone('Timișoara - Zona Industrială Sud / Calea Șagului', '10 - 15 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Calea Șagului / Sud
+                </button>
+                <button type="button"
+                  onclick="selectIndustrialZone('Timișoara - Zona Industrială Freidorf', '10 - 15 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Freidorf
+                </button>
+                <button type="button"
+                  onclick="selectIndustrialZone('Giarmata / Zona Aeroport Timișoara', '20 - 25 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Giarmata / Aeroport
+                </button>
+                <button type="button" onclick="selectIndustrialZone('Dumbrăvița / Calea Aradului', '15 - 20 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Dumbrăvița / Aradului
+                </button>
+                <button type="button" onclick="selectIndustrialZone('Ghiroda / Calea Lugojului', '15 - 20 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Ghiroda / Lugojului
+                </button>
+                <button type="button" onclick="selectIndustrialZone('Chișoda / Giroc', '10 - 15 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Chișoda / Giroc
+                </button>
+                <button type="button" onclick="selectIndustrialZone('Săcălaz / Zona Vest', '20 - 25 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Săcălaz / Vest
+                </button>
+                <button type="button" onclick="selectIndustrialZone('Lugoj / Jud. Timiș', '50 - 60 min', this)"
+                  class="zone-pill px-3 py-1.5 rounded-sm text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-iron-900 text-iron-950 dark:text-slate-200 hover:border-tealbrand-600 transition-colors cursor-pointer">
+                  Lugoj & Județ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Zonă selectată:</span>
+              <span id="zone-eta-badge"
+                class="font-mono text-xs font-semibold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-0.5 rounded-sm">Estimare
+                deplasare: 15-25 min</span>
+            </div>
+            <p id="selected-zone-display" class="text-sm font-bold text-iron-950 dark:text-white mb-3">Timișoara & Zona
+              Metropolitană Timiș</p>
+            <a href="#cerere-oferta"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-600 dark:text-tealbrand-400 hover:underline">
+              <span>Mergi la formularul de ofertă</span>
+              <svg class="w-3.5 h-3.5">
+                <use href="#ic-arrow-down"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal-item lg:col-span-7">
+          <div
+            class="w-full h-full min-h-[360px] sm:min-h-[400px] rounded-sm overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-iron-900 flex flex-col">
+            <div
+              class="bg-iron-950 text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-signal-500"></span>
+                <span class="font-mono font-semibold">Sediu CoClean (ARCO SAUBER SRL): Str. Gheorghe Doja Nr. 21,
+                  Timișoara</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Strada+Gheorghe+Doja+21+Timisoara"
+                target="_blank" rel="noopener noreferrer"
+                class="text-tealbrand-400 hover:text-tealbrand-300 font-semibold inline-flex items-center gap-1">
+                <span>Google Maps</span>
+                <svg class="w-3.5 h-3.5">
+                  <use href="#ic-external"></use>
+                </svg>
+              </a>
+            </div>
+            <iframe title="Harta Sediu CoClean Timișoara - Str. Gheorghe Doja Nr. 21"
+              src="https://maps.google.com/maps?q=Strada%20Gheorghe%20Doja%2021,%20Timisoara,%20Romania&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              class="w-full flex-1 min-h-[320px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="despre-noi"
+    class="py-18 sm:py-22 bg-white dark:bg-iron-950 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item max-w-2xl mb-12">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-signal-600 dark:text-signal-400">05 /
+          Etapele Colaborării</span>
+        <h2 class="text-3xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2">
+          Evaluare responsabilă, decizie de comun acord
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+          Oferta se întocmește după evaluarea situației și/sau în urma probelor la fața locului împreună cu persoana
+          responsabilă.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          class="reveal-item bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span
+              class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">ETAPA
+              01</span>
+            <svg class="w-5 h-5 text-iron-950 dark:text-slate-300">
+              <use href="#ic-list"></use>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-iron-950 dark:text-white mb-2">Evaluare în teren</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Analizăm suprafețele, materialele și gradul de contaminare la sediul sau hala dvs.
+          </p>
+        </div>
+
+        <div
+          class="reveal-item bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span
+              class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">ETAPA
+              02</span>
+            <svg class="w-5 h-5 text-iron-950 dark:text-slate-300">
+              <use href="#ic-sliders"></use>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-iron-950 dark:text-white mb-2">Probe la fața locului</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Validăm soluția tehnică pe o zonă de test înainte de a stabili devizul final.
+          </p>
+        </div>
+
+        <div
+          class="reveal-item bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span
+              class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">ETAPA
+              03</span>
+            <svg class="w-5 h-5 text-iron-950 dark:text-slate-300">
+              <use href="#ic-file"></use>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-iron-950 dark:text-white mb-2">Ofertă în max. 24h</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Transmitem propunerea clară pentru intervenție ocazională sau abonament de întreținere.
+          </p>
+        </div>
+
+        <div
+          class="reveal-item bg-slate-50 dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span
+              class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2.5 py-1 rounded-sm">ETAPA
+              04</span>
+            <svg class="w-5 h-5 text-iron-950 dark:text-slate-300">
+              <use href="#ic-square-check"></use>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-iron-950 dark:text-white mb-2">Execuție & recepție</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Lucrăm punctual, cu echipă verificată prin interviu cu administratorul și predare la standard.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cerere-oferta" class="py-20 sm:py-28 bg-slate-50 dark:bg-iron-900/50 transition-colors duration-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item text-center max-w-2xl mx-auto mb-12">
+        <span
+          class="font-mono text-xs font-bold uppercase tracking-widest text-tealbrand-600 dark:text-tealbrand-400">06 /
+          Cerere Ofertă</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-iron-950 dark:text-white tracking-tight mt-2">
+          Cere o ofertă
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+          Spuneți-ne tipul spațiului, suprafața aproximativă, localitatea și frecvența dorită pentru a pregăti o
+          discuție la obiect.
+        </p>
+      </div>
+
+      <div
+        class="reveal-item bg-white dark:bg-iron-900 border border-slate-200 dark:border-slate-800 rounded-sm p-6 sm:p-10">
+        <form id="quote-form" novalidate class="space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="space-type" class="block text-sm font-bold text-iron-950 dark:text-white mb-2">
+                1. Tipul spațiului <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <select id="space-type" name="spaceType" required
+                  class="w-full appearance-none bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white text-sm font-medium rounded-sm px-4 py-3.5 pr-10 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+                  <option value="" disabled selected>Selectați tipul spațiului...</option>
+                  <option value="Hală industrială / Producție">Hală industrială / Producție</option>
+                  <option value="Spațiu de birouri / Comercial">Spațiu de birouri / Comercial</option>
+                  <option value="Șantier / Post-constructor">Șantier / Post-constructor</option>
+                  <option value="Echipamente / Utilaje / Sablare">Echipamente / Utilaje / Sablare CO₂</option>
+                  <option value="Alt tip de spațiu">Alt tip de spațiu</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
+                  <svg class="w-4 h-4">
+                    <use href="#ic-chevron-down"></use>
+                  </svg>
+                </div>
+              </div>
+              <p id="error-space-type" class="hidden text-xs text-red-600 font-medium mt-1.5">Vă rugăm să selectați
+                tipul spațiului.</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="area-sqm" class="block text-sm font-bold text-iron-950 dark:text-white">
+                  2. Suprafața aproximativă (mp) <span class="text-red-500">*</span>
+                </label>
+                <span id="area-scale-label"
+                  class="font-mono text-[11px] font-semibold text-tealbrand-700 dark:text-tealbrand-400 bg-tealbrand-50 dark:bg-tealbrand-950/60 px-2 py-0.5 rounded-sm">Spațiu
+                  mediu</span>
+              </div>
+              <div class="relative">
+                <input type="number" id="area-sqm" name="areaSqm" min="10" step="10" value="500" placeholder="ex: 500"
+                  required
+                  class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white font-mono text-sm font-semibold rounded-sm px-4 py-3.5 pr-14 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+                <span
+                  class="absolute inset-y-0 right-0 flex items-center pr-4 font-mono text-xs font-bold text-slate-400 uppercase">mp</span>
+              </div>
+
+              <div class="mt-3">
+                <input type="range" id="area-slider" min="50" max="5000" step="50" value="500"
+                  aria-label="Slider suprafață mp" class="w-full">
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="setArea(150)"
+                  class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-iron-850 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">150
+                  mp</button>
+                <button type="button" onclick="setArea(500)"
+                  class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-iron-850 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">500
+                  mp</button>
+                <button type="button" onclick="setArea(1500)"
+                  class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-iron-850 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">1.500
+                  mp</button>
+                <button type="button" onclick="setArea(3500)"
+                  class="font-mono text-xs px-2.5 py-1 rounded-sm bg-slate-100 dark:bg-iron-850 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors cursor-pointer">3.500+
+                  mp</button>
+              </div>
+              <p id="error-area-sqm" class="hidden text-xs text-red-600 font-medium mt-1.5">Introduceți suprafața
+                aproximativă în mp.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="location" class="block text-sm font-bold text-iron-950 dark:text-white mb-2">
+              3. Localitatea <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                <svg class="w-4 h-4">
+                  <use href="#ic-pin"></use>
+                </svg>
+              </div>
+              <input type="text" id="location" name="location"
+                placeholder="ex: Timișoara, Giroc, Dumbrăvița, Ghiroda, Freidorf, Giarmata..." required
+                class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white text-sm font-medium rounded-sm pl-10 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+            </div>
+            <p id="error-location" class="hidden text-xs text-red-600 font-medium mt-1.5">Introduceți localitatea unde
+              se află obiectivul.</p>
+          </div>
+
+          <div>
+            <span class="block text-sm font-bold text-iron-950 dark:text-white mb-3">
+              4. Frecvența dorită <span class="text-red-500">*</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="cursor-pointer block">
+                <input type="radio" name="frequency" value="Ocazional" class="sr-only" checked>
+                <div
+                  class="radio-card-box bg-slate-50/70 dark:bg-iron-950/70 border border-slate-300 dark:border-slate-700 rounded-sm p-4 transition-all hover:border-slate-400 dark:hover:border-slate-600 h-full">
+                  <div class="flex items-start gap-3">
+                    <div
+                      class="radio-dot w-4 h-4 border border-slate-400 flex items-center justify-center mt-0.5 shrink-0 transition-colors">
+                    </div>
+                    <div>
+                      <span class="block text-sm font-bold text-iron-950 dark:text-white">Ocazional</span>
+                      <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Intervenție la cerere:
+                        curățenie generală, post-constructor, sablare sau pardoseli.</span>
+                    </div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer block">
+                <input type="radio" name="frequency" value="Abonament" class="sr-only">
+                <div
+                  class="radio-card-box bg-slate-50/70 dark:bg-iron-950/70 border border-slate-300 dark:border-slate-700 rounded-sm p-4 transition-all hover:border-slate-400 dark:hover:border-slate-600 h-full">
+                  <div class="flex items-start gap-3">
+                    <div
+                      class="radio-dot w-4 h-4 border border-slate-400 flex items-center justify-center mt-0.5 shrink-0 transition-colors">
+                    </div>
+                    <div>
+                      <span class="block text-sm font-bold text-iron-950 dark:text-white">Abonament</span>
+                      <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Întreținere periodică (zilnic,
+                        săptămânal sau lunar) pentru birouri și spații de lucru.</span>
+                    </div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-8">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">5.
+              Date de contact</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
+              <div>
+                <label for="contact-name" class="block text-sm font-semibold text-iron-950 dark:text-white mb-1.5">
+                  Nume / Companie <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="contact-name" name="contactName"
+                  placeholder="ex: Andrei Popescu / SC Exemplu SRL" required
+                  class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white text-sm rounded-sm px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+                <p id="error-contact-name" class="hidden text-xs text-red-600 font-medium mt-1">Introduceți numele sau
+                  compania.</p>
+              </div>
+
+              <div>
+                <label for="contact-phone" class="block text-sm font-semibold text-iron-950 dark:text-white mb-1.5">
+                  Telefon <span class="text-red-500">*</span>
+                </label>
+                <input type="tel" id="contact-phone" name="contactPhone" placeholder="ex: 07xx xxx xxx" required
+                  class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white font-mono text-sm rounded-sm px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+                <p id="error-contact-phone" class="hidden text-xs text-red-600 font-medium mt-1">Introduceți un număr de
+                  telefon valid.</p>
+              </div>
+
+              <div>
+                <label for="contact-email" class="block text-sm font-semibold text-iron-950 dark:text-white mb-1.5">
+                  Email <span class="text-slate-400 font-normal">(opțional)</span>
+                </label>
+                <input type="email" id="contact-email" name="contactEmail" placeholder="nume@companie.ro"
+                  class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white text-sm rounded-sm px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label for="additional-details" class="block text-sm font-semibold text-iron-950 dark:text-white mb-1.5">
+                Detalii suplimentare <span class="text-slate-400 font-normal">(opțional)</span>
+              </label>
+              <textarea id="additional-details" name="additionalDetails" rows="3"
+                placeholder="Tipul pardoselii (beton, ESD, mochetă), utilajele vizate, gradul de murdărie sau programul dorit..."
+                class="w-full bg-slate-50 dark:bg-iron-950 border border-slate-300 dark:border-slate-700 text-iron-950 dark:text-white text-sm rounded-sm px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600 transition-all"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit"
+              class="w-full bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-base sm:text-lg py-4 px-8 rounded-sm transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]">
+              <span>Trimite cererea de ofertă</span>
+              <svg class="w-5 h-5">
+                <use href="#ic-send"></use>
+              </svg>
+            </button>
+            <p
+              class="text-center text-xs text-slate-500 dark:text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-tealbrand-600 dark:text-tealbrand-400">
+                <use href="#ic-lock"></use>
+              </svg>
+              <span>Datele sunt confidențiale. Vă răspundem în maximum 24 de ore.</span>
+            </p>
+          </div>
+        </form>
+
+        <div id="quote-confirmation" class="hidden panel-animate">
+          <div class="bg-tealbrand-50/70 dark:bg-tealbrand-950/30 border border-tealbrand-600/30 rounded-sm p-6 sm:p-8">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="w-11 h-11 rounded-sm bg-tealbrand-600 text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6">
+                  <use href="#ic-check-circle"></use>
+                </svg>
+              </div>
+              <div>
+                <span
+                  class="font-mono text-xs font-bold text-tealbrand-700 dark:text-tealbrand-400 uppercase">Solicitare
+                  pregătită</span>
+                <h3 class="text-xl font-extrabold text-iron-950 dark:text-white mt-0.5">Cererea dvs. de ofertă a fost
+                  înregistrată!</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  Un specialist <strong>CoClean (ARCO SAUBER SRL)</strong> va analiza detaliile de mai jos și vă va
+                  contacta telefonic în maximum <strong>24 de ore</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-800 rounded-sm p-5 mb-6 space-y-3 text-sm">
+              <div
+                class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2">
+                Rezumatul solicitării</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Tip spațiu:</span>
+                  <span id="summary-space" class="font-bold text-iron-950 dark:text-white"></span>
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Suprafață estimată:</span>
+                  <span id="summary-area" class="font-mono font-bold text-iron-950 dark:text-white"></span>
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Localitate:</span>
+                  <span id="summary-location" class="font-bold text-iron-950 dark:text-white"></span>
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Frecvență dorită:</span>
+                  <span id="summary-frequency" class="font-bold text-iron-950 dark:text-white"></span>
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Solicitant:</span>
+                  <span id="summary-name" class="font-bold text-iron-950 dark:text-white"></span>
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400 block text-xs">Telefon contact:</span>
+                  <span id="summary-phone" class="font-mono font-bold text-iron-950 dark:text-white"></span>
+                </div>
+              </div>
+              <div id="summary-details-wrapper" class="pt-2.5 border-t border-slate-100 dark:border-slate-800 hidden">
+                <span class="text-slate-500 dark:text-slate-400 block text-xs">Detalii suplimentare:</span>
+                <span id="summary-details" class="text-slate-700 dark:text-slate-300"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2.5 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm py-3.5 px-5 rounded-sm transition-colors">
+                <svg class="w-4 h-4">
+                  <use href="#ic-send"></use>
+                </svg>
+                <span>Trimite direct pe WhatsApp (0763 520 744)</span>
+              </a>
+              <button type="button" id="copy-summary-btn"
+                class="inline-flex items-center justify-center gap-2 bg-white dark:bg-iron-900 hover:bg-slate-50 dark:hover:bg-iron-850 text-iron-950 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm py-3.5 px-4 rounded-sm transition-colors cursor-pointer">
+                <svg class="w-4 h-4">
+                  <use href="#ic-copy"></use>
+                </svg>
+                <span id="copy-btn-text">Copiază rezumatul</span>
+              </button>
+              <button type="button" id="new-quote-btn"
+                class="inline-flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-iron-950 dark:hover:text-white font-medium text-sm py-3 px-3 rounded-sm transition-colors cursor-pointer">
+                <span>Editează</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-iron-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/90">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-sm bg-tealbrand-600 text-white flex items-center justify-center">
+              <svg class="w-5 h-5">
+                <use href="#ic-mark"></use>
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-extrabold text-white block leading-none">CoClean</span>
+              <span class="font-mono text-[11px] font-medium text-slate-400 uppercase tracking-wider">ARCO SAUBER
+                SRL</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Servicii profesionale de curățenie industrială, sablare cu gheață carbonică și întreținere comercială în
+            Timișoara și județul Timiș.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Sediu & Identificare</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1">
+                <use href="#ic-pin"></use>
+              </svg>
+              <span>Str. Gheorghe Doja Nr. 21,<br>Timișoara, Jud. Timiș</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-tealbrand-400 shrink-0 mt-1">
+                <use href="#ic-building"></use>
+              </svg>
+              <span>Operator: <strong>ARCO SAUBER SRL</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Contact Direct</h4>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a href="tel:0763520744"
+                class="inline-flex items-center gap-2.5 text-white font-mono font-bold text-base hover:text-tealbrand-400 transition-colors">
+                <svg class="w-4 h-4 text-tealbrand-400">
+                  <use href="#ic-phone"></use>
+                </svg>
+                <span>0763 520 744</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:cocleantm@gmail.com"
+                class="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
+                <svg class="w-4 h-4 text-tealbrand-400">
+                  <use href="#ic-mail"></use>
+                </svg>
+                <span>cocleantm@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/CoCleanTM/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
+                <svg class="w-4 h-4 text-tealbrand-400">
+                  <use href="#ic-external"></use>
+                </svg>
+                <span>facebook.com/CoCleanTM</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">Evaluare & Ofertare</h4>
+          <p class="text-sm text-slate-400 mb-4">
+            Solicitați o evaluare la fața locului sau o ofertă personalizată în maximum 24h.
+          </p>
+          <a href="#cerere-oferta"
+            class="inline-flex items-center justify-center gap-2 w-full bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-bold py-3 px-4 rounded-sm transition-colors">
+            <span>Cere o ofertă</span>
+            <svg class="w-4 h-4">
+              <use href="#ic-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> CoClean — ARCO SAUBER SRL Timișoara. Toate drepturile rezervate.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#atelier-interactiv" class="hover:text-slate-300 transition-colors">Inspecție Hală</a>
+          <a href="#servicii" class="hover:text-slate-300 transition-colors">Servicii</a>
+          <a href="#acoperire-timis" class="hover:text-slate-300 transition-colors">Hartă</a>
+          <a href="#cerere-oferta" class="hover:text-slate-300 transition-colors">Cere o ofertă</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/40763520744?text=Bun%C4%83%20ziua%20CoClean!%20Doresc%20informa%C8%9Bii%20pentru%20o%20ofert%C4%83%20de%20cur%C4%83%C8%9Benie."
+    target="_blank" rel="noopener noreferrer" aria-label="Contact rapid pe WhatsApp"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 group flex items-center gap-2 bg-iron-950 hover:bg-[#15803D] text-white px-3.5 py-2.5 rounded-sm shadow-lg border border-slate-700 transition-all duration-200">
+    <svg class="w-4 h-4 text-tealbrand-400 group-hover:text-white transition-colors">
+      <use href="#ic-message"></use>
+    </svg>
+    <span class="text-xs font-semibold tracking-wide">WhatsApp</span>
+  </a>
+
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    function toggleTheme() {
+      var html = document.documentElement;
+      var isDark = html.classList.toggle('dark');
+      try {
+        localStorage.setItem('coclean-theme', isDark ? 'dark' : 'light');
+      } catch (e) { }
+    }
+    document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+    (function initScrollReveal() {
+      var items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuIconOpen = document.getElementById('menu-icon-open');
+    var menuIconClose = document.getElementById('menu-icon-close');
+    var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function setMobileMenuOpen(open) {
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', function () {
+      setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-  items.forEach(function(el) { observer.observe(el); });
-})();
+    mobileNavLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        setMobileMenuOpen(false);
+      });
+    });
 
-var mobileMenuBtn = document.getElementById('mobile-menu-btn');
-var mobileMenu = document.getElementById('mobile-menu');
-var menuIconOpen = document.getElementById('menu-icon-open');
-var menuIconClose = document.getElementById('menu-icon-close');
-var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    var inspectionZones = {
+      ducting: {
+        code: 'ZONA 01 • LA ÎNĂLȚIME',
+        badgeClass: 'bg-signal-500 text-iron-950',
+        title: 'Tubulatură de ventilație, exhaustare și hote industriale',
+        desc: 'Depunerile de particule fine, aerosoli sau grăsimi din interiorul și exteriorul tubulaturii reduc debitul de aer și cresc riscul de acumulare termică. Intervenim controlat la înălțime, cu echipamente dedicate și protecție a zonelor inferioare.',
+        method: 'Curățare la înălțime + degresare',
+        categoryLabel: 'Hală industrială / Producție',
+        preset: 'Hală industrială / Producție'
+      },
+      machinery: {
+        code: 'ZONA 02 • ECHIPAMENTE & UTILAJE',
+        badgeClass: 'bg-tealbrand-600 text-white',
+        title: 'Utilaje, role, ghidaje și componente mecanice',
+        desc: 'Îndepărtăm uleiurile arse, adezivii, praful tehnic și depunerile aderente de pe utilaje, role și structuri metalice fără a afecta suprafețele de precizie sau instalațiile electrice.',
+        method: 'Sablare gheață carbonică / degresare',
+        categoryLabel: 'Echipamente / Utilaje / Sablare',
+        preset: 'Echipamente / Utilaje / Sablare'
+      },
+      flooring: {
+        code: 'ZONA 03 • PARDOSELI INDUSTRIALE',
+        badgeClass: 'bg-tealbrand-600 text-white',
+        title: 'Spălare mecanizată și întreținere pardoseli de hală',
+        desc: 'Curățăm mecanizat pardoseli netede, elicopterizate, epoxidice sau ESD, eliminând urmele de trafic, uleiurile și praful acumulat în zonele de lucru și circulație.',
+        method: 'Mașini spălat-aspirat + soluții dedicate',
+        categoryLabel: 'Hală industrială / Producție',
+        preset: 'Hală industrială / Producție'
+      },
+      workstations: {
+        code: 'ZONA 04 • POSTURI DE LUCRU & DULAPURI',
+        badgeClass: 'bg-tealbrand-600 text-white',
+        title: 'Mese de lucru, dulapuri tehnice și echipamente periferice',
+        desc: 'Igienizăm și degresăm suprafețele de lucru, dulapurile de scule și zonele de asamblare astfel încât spațiul să rămână ordonat, sigur și pregătit pentru următorul schimb.',
+        method: 'Degresare controlată + igienizare',
+        categoryLabel: 'Hală industrială / Producție',
+        preset: 'Hală industrială / Producție'
+      }
+    };
 
-function setMobileMenuOpen(open) {
-  mobileMenuBtn.setAttribute('aria-expanded', String(open));
-  if (open) {
-    mobileMenu.classList.remove('hidden');
-    menuIconOpen.classList.add('hidden');
-    menuIconClose.classList.remove('hidden');
-  } else {
-    mobileMenu.classList.add('hidden');
-    menuIconOpen.classList.remove('hidden');
-    menuIconClose.classList.add('hidden');
-  }
-}
+    function inspectZone(zoneKey, btnEl) {
+      var data = inspectionZones[zoneKey];
+      if (!data) return;
 
-mobileMenuBtn.addEventListener('click', function() {
-  setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
-});
+      var hotspots = document.querySelectorAll('.facility-hotspot');
+      var keys = ['ducting', 'machinery', 'flooring', 'workstations'];
+      hotspots.forEach(function (hs, idx) {
+        if (keys[idx] === zoneKey || hs === btnEl) {
+          hs.classList.add('is-active', 'ring-4', 'ring-signal-400/50');
+        } else {
+          hs.classList.remove('is-active', 'ring-4', 'ring-signal-400/50');
+        }
+      });
 
-mobileNavLinks.forEach(function(link) {
-  link.addEventListener('click', function() {
-    setMobileMenuOpen(false);
-  });
-});
+      var card = document.getElementById('inspection-card');
+      card.classList.remove('panel-animate');
+      void card.offsetWidth;
+      card.classList.add('panel-animate');
 
-var techProtocols = {
-  co2: {
-    badge: 'PROCEDURĂ NON-ABRAZIVĂ • FĂRĂ UMIDITATE',
-    title: 'Sablare cu gheață carbonică (CO₂ solid)',
-    description: 'Curățare uscată de înaltă precizie cu peleți de dioxid de carbon solid la -78,5°C. La impact, peleții sublimează instantaneu din stare solidă în gaz, desprinzând depunerile prin șoc termic fără a afecta geometria piesei sau componentele electrice.',
-    preset: 'Echipamente / Utilaje / Sablare',
-    ctaText: 'Programează o probă CO₂',
-    surfaces: 'Matrițe injecție, tablouri și panouri electrice, linii automatizate, radiatoare, filtre CNC.',
-    contaminants: 'Uleiuri arse, adezivi, rășini, flux de lipire, calamină, vopsea exfoliată, praf industrial.',
-    advantage: 'Zero reziduuri secundare (nisip/apă); utilajul nu necesită demontare sau timp de uscare.'
-  },
-  pardoseli: {
-    badge: 'SPĂLARE MECANIZATĂ • PROTECȚIE ANTISTATICĂ',
-    title: 'Întreținere și decapări pardoseli industriale & ESD',
-    description: 'Utilizăm mașini industriale de spălat-aspirat cu discuri adaptate durității stratului suport și detergenți cu spumare redusă, compatibili cu pardoselile disipative (ESD) din industria electronică și automotive.',
-    preset: 'Hală industrială / Producție',
-    ctaText: 'Cere ofertă spălare pardoseli',
-    surfaces: 'Pardoseli ESD, rășini epoxidice și poliuretanice, beton elicopterizat, pavimente industriale.',
-    contaminants: 'Urme de anvelope stivuitor, pelicule de ulei/emulsii, praf industrial fin, depuneri post-constructor.',
-    advantage: 'Uscare imediată prin aspirare simultană; menținerea parametrilor de conductivitate ESD.'
-  },
-  degresare: {
-    badge: 'CHIMIE INDUSTRIALĂ CERTIFICATĂ • RANDAMENT TERMIC',
-    title: 'Degresare echipamente și detartrare instalații',
-    description: 'Intervenții chimice controlate pentru îndepărtarea depunerilor minerale și organice din circuitele de răcire și de pe utilajele grele, restabilind randamentul de funcționare al instalațiilor.',
-    preset: 'Echipamente / Utilaje / Sablare',
-    ctaText: 'Solicită evaluare tehnică',
-    surfaces: 'Chillere, schimbătoare de căldură, turnuri de răcire, motoare, utilaje agricole și linii alimentare.',
-    contaminants: 'Calcar, cruste minerale, grăsimi industrializate, uleiuri hidraulice, depuneri biologice.',
-    advantage: 'Prelungirea duratei de viață a echipamentelor și reducerea consumului energetic al instalațiilor.'
-  },
-  birouri: {
-    badge: 'ABONAMENTE B2B • DISCREȚIE & PUNCTUALITATE',
-    title: 'Mentenanță clădiri de birouri, vitraje și mochetă',
-    description: 'Asigurăm echipe dedicate și verificate pentru curățenia zilnică sau săptămânală a sediilor de firme, completată de intervenții periodice pentru suprafețe vitrate și curățare textilă prin injecție-extracție.',
-    preset: 'Spațiu de birouri / Comercial',
-    ctaText: 'Cere ofertă abonament birouri',
-    surfaces: 'Open-space-uri, săli de consiliu, mochetă trafic intens, scaune tapițate, pereți cortină.',
-    contaminants: 'Praf ambiental, pete pe suprafețe textile, urme pe suprafețe vitrate, igienizare zone comune.',
-    advantage: 'Program flexibil în afara orelor de birou și supervizare constantă a calității.'
-  }
-};
+      var codeEl = document.getElementById('insp-code');
+      codeEl.className = 'font-mono text-xs font-bold px-2.5 py-1 rounded-sm ' + data.badgeClass;
+      codeEl.textContent = data.code;
 
-function switchTechTab(key) {
-  var data = techProtocols[key];
-  if (!data) return;
+      document.getElementById('insp-title').textContent = data.title;
+      document.getElementById('insp-desc').textContent = data.desc;
+      document.getElementById('insp-method').textContent = data.method;
+      document.getElementById('insp-category-label').textContent = data.categoryLabel;
 
-  document.querySelectorAll('.tech-tab-btn').forEach(function(btn) {
-    btn.classList.remove('border-2', 'border-tealbrand-600', 'bg-white', 'dark:bg-navy-900');
-    btn.classList.add('border', 'border-slate-200', 'dark:border-slate-700', 'bg-white/70', 'dark:bg-navy-900/60');
-    var codeSpan = btn.querySelector('span:first-child');
-    if (codeSpan) {
-      codeSpan.classList.remove('text-tealbrand-600', 'dark:text-tealbrand-400');
-      codeSpan.classList.add('text-slate-400');
+      var ctaEl = document.getElementById('insp-cta');
+      ctaEl.setAttribute('onclick', "selectServicePreset('" + data.preset + "')");
     }
-  });
 
-  var activeBtn = document.getElementById('tab-btn-' + key);
-  if (activeBtn) {
-    activeBtn.classList.remove('border', 'border-slate-200', 'dark:border-slate-700', 'bg-white/70', 'dark:bg-navy-900/60');
-    activeBtn.classList.add('border-2', 'border-tealbrand-600', 'bg-white', 'dark:bg-navy-900');
-    var activeCode = activeBtn.querySelector('span:first-child');
-    if (activeCode) {
-      activeCode.classList.remove('text-slate-400');
-      activeCode.classList.add('text-tealbrand-600', 'dark:text-tealbrand-400');
-    }
-  }
+    var techProtocols = {
+      co2: {
+        badge: 'CURĂȚARE USCATĂ • FĂRĂ REZIDUURI SECUNDARE',
+        title: 'Sablare cu gheață carbonică (CO₂ solid)',
+        description: 'Peleții de CO₂ la -78,5°C desprind contaminanții prin șoc termic și sublimare instantanee, fără abrazivi tradiționali și fără apă. Ideal pentru componente sensibile sau linii care necesită repornire rapidă.',
+        preset: 'Echipamente / Utilaje / Sablare',
+        ctaText: 'Programează o probă CO₂',
+        surfaces: 'Matrițe injecție, panouri electrice, role, radiatoare, filtre CNC.',
+        contaminants: 'Uleiuri arse, adezivi, rășini, flux, calamină, depuneri tehnice.',
+        advantage: 'Fără umiditate și fără deșeuri abrazive de colectat după sablare.'
+      },
+      pardoseli: {
+        badge: 'SPĂLARE MECANIZATĂ • COMPATIBIL ESD',
+        title: 'Întreținere și decapări pardoseli industriale & ESD',
+        description: 'Utilizăm utilaje mecanizate de spălare-aspirare și soluții adaptate suportului, inclusiv pentru pardoseli antistatice/disipative ESD, beton elicopterizat și rășini industriale.',
+        preset: 'Hală industrială / Producție',
+        ctaText: 'Cere ofertă pardoseli',
+        surfaces: 'Pardoseli ESD, rășini epoxidice/poliuretanice, beton elicopterizat, pavimente.',
+        contaminants: 'Urme de trafic, uleiuri/emulsii, praf industrial, depuneri post-constructor.',
+        advantage: 'Curățare uniformă și uscare rapidă fără a bloca fluxul din hală.'
+      },
+      degresare: {
+        badge: 'CHIMIE INDUSTRIALĂ • RANDAMENT INSTALAȚII',
+        title: 'Degresare echipamente și detartrare instalații',
+        description: 'Îndepărtăm crustele minerale și depunerile de grăsimi sau uleiuri de pe instalațiile de răcire (chillere, schimbătoare de căldură, turnuri) și utilaje, menținând eficiența schimbului termic.',
+        preset: 'Echipamente / Utilaje / Sablare',
+        ctaText: 'Solicită evaluare tehnică',
+        surfaces: 'Chillere, schimbătoare de căldură, turnuri răcire, motoare, utilaje agricole.',
+        contaminants: 'Calcar, cruste minerale, uleiuri, grăsimi, depuneri pe circuite.',
+        advantage: 'Restabilește randamentul termic și reduce riscul de suprasolicitare a utilajelor.'
+      },
+      birouri: {
+        badge: 'ABONAMENTE B2B • PROGRAM FLEXIBIL',
+        title: 'Mentenanță clădiri de birouri, vitraje și mochetă',
+        description: 'Asigurăm întreținere zilnică sau săptămânală pentru spații de birouri și comerciale, completată de curățare geamuri și spălare mochetă, în intervale orare care nu deranjează activitatea.',
+        preset: 'Spațiu de birouri / Comercial',
+        ctaText: 'Cere ofertă birouri',
+        surfaces: 'Birouri, săli de ședințe, spații comerciale, geamuri, mochetă și tapițerii.',
+        contaminants: 'Praf, pete pe mochetă/tapițerii, urme pe sticlă, igienizare zone comune.',
+        advantage: 'Echipă constantă, program adaptat și standard clar de întreținere.'
+      }
+    };
 
-  var container = document.getElementById('tech-panel-content');
-  container.classList.remove('panel-animate');
-  void container.offsetWidth;
-  container.classList.add('panel-animate');
+    function switchTechTab(key) {
+      var data = techProtocols[key];
+      if (!data) return;
 
-  container.innerHTML =
-    '<div class="lg:col-span-7">' +
-      '<div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-tealbrand-50 dark:bg-tealbrand-950/50 border border-tealbrand-200/70 dark:border-tealbrand-800/60 text-tealbrand-700 dark:text-tealbrand-400 font-mono text-xs font-semibold mb-4">' +
+      document.querySelectorAll('.tech-tab-btn').forEach(function (btn) {
+        btn.classList.remove('border-2', 'border-tealbrand-600', 'bg-slate-50', 'dark:bg-iron-900');
+        btn.classList.add('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-iron-900/60');
+        var codeSpan = btn.querySelector('span:first-child');
+        if (codeSpan) {
+          codeSpan.classList.remove('text-tealbrand-600', 'dark:text-tealbrand-400');
+          codeSpan.classList.add('text-slate-400');
+        }
+      });
+
+      var activeBtn = document.getElementById('tab-btn-' + key);
+      if (activeBtn) {
+        activeBtn.classList.remove('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-iron-900/60');
+        activeBtn.classList.add('border-2', 'border-tealbrand-600', 'bg-slate-50', 'dark:bg-iron-900');
+        var activeCode = activeBtn.querySelector('span:first-child');
+        if (activeCode) {
+          activeCode.classList.remove('text-slate-400');
+          activeCode.classList.add('text-tealbrand-600', 'dark:text-tealbrand-400');
+        }
+      }
+
+      var container = document.getElementById('tech-panel-content');
+      container.classList.remove('panel-animate');
+      void container.offsetWidth;
+      container.classList.add('panel-animate');
+
+      container.innerHTML =
+        '<div class="lg:col-span-7">' +
+        '<div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-tealbrand-50 dark:bg-tealbrand-950/60 border border-tealbrand-200/70 dark:border-tealbrand-800/60 text-tealbrand-700 dark:text-tealbrand-400 font-mono text-xs font-semibold mb-4">' +
         '<span>' + data.badge + '</span>' +
-      '</div>' +
-      '<h3 class="text-2xl font-extrabold text-navy-900 dark:text-white mb-3">' + data.title + '</h3>' +
-      '<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">' + data.description + '</p>' +
-      '<div class="flex flex-wrap gap-3">' +
-        '<a href="#cerere-oferta" onclick="selectServicePreset(\'' + data.preset + '\')" class="inline-flex items-center gap-2 bg-navy-900 dark:bg-tealbrand-600 hover:bg-navy-800 dark:hover:bg-tealbrand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors">' +
-          '<span>' + data.ctaText + '</span>' +
-          '<svg class="w-4 h-4"><use href="#ic-arrow-right"></use></svg>' +
+        '</div>' +
+        '<h3 class="text-2xl font-extrabold text-iron-950 dark:text-white mb-3">' + data.title + '</h3>' +
+        '<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">' + data.description + '</p>' +
+        '<a href="#cerere-oferta" onclick="selectServicePreset(\'' + data.preset + '\')" class="inline-flex items-center gap-2 bg-iron-950 dark:bg-tealbrand-600 hover:bg-iron-850 dark:hover:bg-tealbrand-700 text-white text-sm font-bold px-5 py-2.5 rounded-sm transition-colors">' +
+        '<span>' + data.ctaText + '</span>' +
+        '<svg class="w-4 h-4"><use href="#ic-arrow-right"></use></svg>' +
         '</a>' +
-      '</div>' +
-    '</div>' +
-    '<div class="lg:col-span-5 bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 rounded-md p-6 space-y-4">' +
-      '<div>' +
-        '<span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Echipamente & Suprafețe vizate</span>' +
-        '<p class="text-sm font-semibold text-navy-900 dark:text-slate-200 mt-1">' + data.surfaces + '</p>' +
-      '</div>' +
-      '<div class="border-t border-slate-200 dark:border-slate-800 pt-3">' +
-        '<span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Contaminări eliminate</span>' +
-        '<p class="text-sm font-semibold text-navy-900 dark:text-slate-200 mt-1">' + data.contaminants + '</p>' +
-      '</div>' +
-      '<div class="border-t border-slate-200 dark:border-slate-800 pt-3">' +
+        '</div>' +
+        '<div class="lg:col-span-5 bg-white dark:bg-iron-950 border border-slate-200 dark:border-slate-800 rounded-sm p-6 space-y-4">' +
+        '<div>' +
+        '<span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Suprafețe & Echipamente</span>' +
+        '<p class="text-sm font-semibold text-iron-950 dark:text-slate-200 mt-1">' + data.surfaces + '</p>' +
+        '</div>' +
+        '<div class="border-t border-slate-100 dark:border-slate-800 pt-3">' +
+        '<span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Contaminări vizate</span>' +
+        '<p class="text-sm font-semibold text-iron-950 dark:text-slate-200 mt-1">' + data.contaminants + '</p>' +
+        '</div>' +
+        '<div class="border-t border-slate-100 dark:border-slate-800 pt-3">' +
         '<span class="font-mono text-xs font-semibold text-slate-400 uppercase block">Avantaj operațional</span>' +
         '<p class="text-sm font-semibold text-tealbrand-700 dark:text-tealbrand-400 mt-1">' + data.advantage + '</p>' +
-      '</div>' +
-    '</div>';
-}
-
-function selectIndustrialZone(zoneName, eta, btnEl) {
-  document.getElementById('selected-zone-display').textContent = zoneName;
-  document.getElementById('zone-eta-badge').textContent = 'Deplasare evaluare: ' + eta;
-
-  var locationInput = document.getElementById('location');
-  if (locationInput) {
-    locationInput.value = zoneName;
-    document.getElementById('error-location').classList.add('hidden');
-    locationInput.classList.remove('border-red-500');
-  }
-
-  document.querySelectorAll('.zone-pill').forEach(function(pill) {
-    pill.classList.remove('bg-navy-900', 'dark:bg-tealbrand-600', 'text-white', 'border-navy-900', 'dark:border-tealbrand-600');
-    pill.classList.add('bg-slate-50', 'dark:bg-navy-900', 'text-navy-900', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
-  });
-
-  if (btnEl) {
-    btnEl.classList.remove('bg-slate-50', 'dark:bg-navy-900', 'text-navy-900', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
-    btnEl.classList.add('bg-navy-900', 'dark:bg-tealbrand-600', 'text-white', 'border-navy-900', 'dark:border-tealbrand-600');
-  }
-}
-
-function selectServicePreset(serviceValue) {
-  var selectEl = document.getElementById('space-type');
-  if (selectEl) {
-    selectEl.value = serviceValue;
-    document.getElementById('error-space-type').classList.add('hidden');
-    selectEl.classList.remove('border-red-500');
-  }
-}
-
-var areaInput = document.getElementById('area-sqm');
-var areaSlider = document.getElementById('area-slider');
-var areaScaleLabel = document.getElementById('area-scale-label');
-
-function updateScaleLabel(val) {
-  var num = Number(val) || 0;
-  if (num <= 250) {
-    areaScaleLabel.textContent = 'Spațiu mic / birouri';
-  } else if (num <= 1200) {
-    areaScaleLabel.textContent = 'Spațiu mediu';
-  } else {
-    areaScaleLabel.textContent = 'Hală / Parc industrial';
-  }
-}
-
-function setArea(sqm) {
-  areaInput.value = sqm;
-  areaSlider.value = Math.min(sqm, 5000);
-  updateScaleLabel(sqm);
-  document.getElementById('error-area-sqm').classList.add('hidden');
-  areaInput.classList.remove('border-red-500');
-}
-
-areaSlider.addEventListener('input', function() {
-  areaInput.value = this.value;
-  updateScaleLabel(this.value);
-  document.getElementById('error-area-sqm').classList.add('hidden');
-  areaInput.classList.remove('border-red-500');
-});
-
-areaInput.addEventListener('input', function() {
-  var val = Number(this.value);
-  if (val >= 50 && val <= 5000) {
-    areaSlider.value = val;
-  }
-  updateScaleLabel(val);
-});
-
-var quoteForm = document.getElementById('quote-form');
-var quoteConfirmation = document.getElementById('quote-confirmation');
-var lastGeneratedSummaryText = '';
-
-quoteForm.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  var spaceTypeEl = document.getElementById('space-type');
-  var areaSqmEl = document.getElementById('area-sqm');
-  var locationEl = document.getElementById('location');
-  var frequencyEl = document.querySelector('input[name="frequency"]:checked');
-  var contactNameEl = document.getElementById('contact-name');
-  var contactPhoneEl = document.getElementById('contact-phone');
-  var contactEmailEl = document.getElementById('contact-email');
-  var additionalDetailsEl = document.getElementById('additional-details');
-
-  var isValid = true;
-
-  function validateField(inputEl, errorId, condition) {
-    var errorEl = document.getElementById(errorId);
-    if (!condition) {
-      errorEl.classList.remove('hidden');
-      inputEl.classList.add('border-red-500');
-      isValid = false;
-    } else {
-      errorEl.classList.add('hidden');
-      inputEl.classList.remove('border-red-500');
+        '</div>' +
+        '</div>';
     }
-  }
 
-  validateField(spaceTypeEl, 'error-space-type', spaceTypeEl.value.trim() !== '');
-  validateField(areaSqmEl, 'error-area-sqm', areaSqmEl.value.trim() !== '' && Number(areaSqmEl.value) > 0);
-  validateField(locationEl, 'error-location', locationEl.value.trim().length >= 2);
-  validateField(contactNameEl, 'error-contact-name', contactNameEl.value.trim().length >= 2);
+    function selectIndustrialZone(zoneName, eta, btnEl) {
+      document.getElementById('selected-zone-display').textContent = zoneName;
+      document.getElementById('zone-eta-badge').textContent = 'Estimare deplasare: ' + eta;
 
-  var phoneDigits = contactPhoneEl.value.replace(/\D/g, '');
-  validateField(contactPhoneEl, 'error-contact-phone', phoneDigits.length >= 6);
+      var locationInput = document.getElementById('location');
+      if (locationInput) {
+        locationInput.value = zoneName;
+        document.getElementById('error-location').classList.add('hidden');
+        locationInput.classList.remove('border-red-500');
+      }
 
-  if (!isValid) {
-    var firstError = quoteForm.querySelector('.border-red-500');
-    if (firstError) {
-      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      firstError.focus();
+      document.querySelectorAll('.zone-pill').forEach(function (pill) {
+        pill.classList.remove('bg-iron-950', 'dark:bg-tealbrand-600', 'text-white', 'border-iron-950', 'dark:border-tealbrand-600');
+        pill.classList.add('bg-white', 'dark:bg-iron-900', 'text-iron-950', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+      });
+
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'dark:bg-iron-900', 'text-iron-950', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+        btnEl.classList.add('bg-iron-950', 'dark:bg-tealbrand-600', 'text-white', 'border-iron-950', 'dark:border-tealbrand-600');
+      }
     }
-    return;
-  }
 
-  var spaceType = spaceTypeEl.value.trim();
-  var areaSqm = areaSqmEl.value.trim() + ' mp';
-  var location = locationEl.value.trim();
-  var frequency = frequencyEl ? frequencyEl.value : 'Nespecificat';
-  var contactName = contactNameEl.value.trim();
-  var contactPhone = contactPhoneEl.value.trim();
-  var contactEmail = contactEmailEl.value.trim();
-  var additionalDetails = additionalDetailsEl.value.trim();
+    function selectServicePreset(serviceValue) {
+      var selectEl = document.getElementById('space-type');
+      if (selectEl) {
+        selectEl.value = serviceValue;
+        document.getElementById('error-space-type').classList.add('hidden');
+        selectEl.classList.remove('border-red-500');
+      }
+    }
 
-  document.getElementById('summary-space').textContent = spaceType;
-  document.getElementById('summary-area').textContent = areaSqm;
-  document.getElementById('summary-location').textContent = location;
-  document.getElementById('summary-frequency').textContent = frequency;
-  document.getElementById('summary-name').textContent = contactName + (contactEmail ? ' (' + contactEmail + ')' : '');
-  document.getElementById('summary-phone').textContent = contactPhone;
+    var areaInput = document.getElementById('area-sqm');
+    var areaSlider = document.getElementById('area-slider');
+    var areaScaleLabel = document.getElementById('area-scale-label');
 
-  var detailsWrapper = document.getElementById('summary-details-wrapper');
-  if (additionalDetails) {
-    document.getElementById('summary-details').textContent = additionalDetails;
-    detailsWrapper.classList.remove('hidden');
-  } else {
-    detailsWrapper.classList.add('hidden');
-  }
+    function updateScaleLabel(val) {
+      var num = Number(val) || 0;
+      if (num <= 250) {
+        areaScaleLabel.textContent = 'Spațiu mic / birouri';
+      } else if (num <= 1200) {
+        areaScaleLabel.textContent = 'Spațiu mediu';
+      } else {
+        areaScaleLabel.textContent = 'Hală / Parc industrial';
+      }
+    }
 
-  lastGeneratedSummaryText =
-    'Bună ziua CoClean! Doresc o ofertă de curățenie:\n' +
-    '• Tip spațiu: ' + spaceType + '\n' +
-    '• Suprafață aprox.: ' + areaSqm + '\n' +
-    '• Localitate: ' + location + '\n' +
-    '• Frecvență: ' + frequency + '\n' +
-    '• Solicitant: ' + contactName + '\n' +
-    '• Telefon: ' + contactPhone +
-    (contactEmail ? '\n• Email: ' + contactEmail : '') +
-    (additionalDetails ? '\n• Detalii: ' + additionalDetails : '');
+    function setArea(sqm) {
+      areaInput.value = sqm;
+      areaSlider.value = Math.min(sqm, 5000);
+      updateScaleLabel(sqm);
+      document.getElementById('error-area-sqm').classList.add('hidden');
+      areaInput.classList.remove('border-red-500');
+    }
 
-  document.getElementById('whatsapp-direct-link').href =
-    'https://wa.me/40763520744?text=' + encodeURIComponent(lastGeneratedSummaryText);
+    areaSlider.addEventListener('input', function () {
+      areaInput.value = this.value;
+      updateScaleLabel(this.value);
+      document.getElementById('error-area-sqm').classList.add('hidden');
+      areaInput.classList.remove('border-red-500');
+    });
 
-  quoteForm.classList.add('hidden');
-  quoteConfirmation.classList.remove('hidden');
-  quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
+    areaInput.addEventListener('input', function () {
+      var val = Number(this.value);
+      if (val >= 50 && val <= 5000) {
+        areaSlider.value = val;
+      }
+      updateScaleLabel(val);
+    });
 
-document.getElementById('copy-summary-btn').addEventListener('click', function() {
-  var tempTextarea = document.createElement('textarea');
-  tempTextarea.value = lastGeneratedSummaryText;
-  document.body.appendChild(tempTextarea);
-  tempTextarea.select();
-  try {
-    document.execCommand('copy');
-    var btnText = document.getElementById('copy-btn-text');
-    btnText.textContent = 'Copiat!';
-    setTimeout(function() {
-      btnText.textContent = 'Copiază fișa';
-    }, 2500);
-  } catch (err) {
-    console.error(err);
-  }
-  document.body.removeChild(tempTextarea);
-});
+    var quoteForm = document.getElementById('quote-form');
+    var quoteConfirmation = document.getElementById('quote-confirmation');
+    var lastGeneratedSummaryText = '';
 
-document.getElementById('new-quote-btn').addEventListener('click', function() {
-  quoteConfirmation.classList.add('hidden');
-  quoteForm.classList.remove('hidden');
-});
-</script>
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var spaceTypeEl = document.getElementById('space-type');
+      var areaSqmEl = document.getElementById('area-sqm');
+      var locationEl = document.getElementById('location');
+      var frequencyEl = document.querySelector('input[name="frequency"]:checked');
+      var contactNameEl = document.getElementById('contact-name');
+      var contactPhoneEl = document.getElementById('contact-phone');
+      var contactEmailEl = document.getElementById('contact-email');
+      var additionalDetailsEl = document.getElementById('additional-details');
+
+      var isValid = true;
+
+      function validateField(inputEl, errorId, condition) {
+        var errorEl = document.getElementById(errorId);
+        if (!condition) {
+          errorEl.classList.remove('hidden');
+          inputEl.classList.add('border-red-500');
+          isValid = false;
+        } else {
+          errorEl.classList.add('hidden');
+          inputEl.classList.remove('border-red-500');
+        }
+      }
+
+      validateField(spaceTypeEl, 'error-space-type', spaceTypeEl.value.trim() !== '');
+      validateField(areaSqmEl, 'error-area-sqm', areaSqmEl.value.trim() !== '' && Number(areaSqmEl.value) > 0);
+      validateField(locationEl, 'error-location', locationEl.value.trim().length >= 2);
+      validateField(contactNameEl, 'error-contact-name', contactNameEl.value.trim().length >= 2);
+
+      var phoneDigits = contactPhoneEl.value.replace(/\D/g, '');
+      validateField(contactPhoneEl, 'error-contact-phone', phoneDigits.length >= 6);
+
+      if (!isValid) {
+        var firstError = quoteForm.querySelector('.border-red-500');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstError.focus();
+        }
+        return;
+      }
+
+      var spaceType = spaceTypeEl.value.trim();
+      var areaSqm = areaSqmEl.value.trim() + ' mp';
+      var location = locationEl.value.trim();
+      var frequency = frequencyEl ? frequencyEl.value : 'Nespecificat';
+      var contactName = contactNameEl.value.trim();
+      var contactPhone = contactPhoneEl.value.trim();
+      var contactEmail = contactEmailEl.value.trim();
+      var additionalDetails = additionalDetailsEl.value.trim();
+
+      document.getElementById('summary-space').textContent = spaceType;
+      document.getElementById('summary-area').textContent = areaSqm;
+      document.getElementById('summary-location').textContent = location;
+      document.getElementById('summary-frequency').textContent = frequency;
+      document.getElementById('summary-name').textContent = contactName + (contactEmail ? ' (' + contactEmail + ')' : '');
+      document.getElementById('summary-phone').textContent = contactPhone;
+
+      var detailsWrapper = document.getElementById('summary-details-wrapper');
+      if (additionalDetails) {
+        document.getElementById('summary-details').textContent = additionalDetails;
+        detailsWrapper.classList.remove('hidden');
+      } else {
+        detailsWrapper.classList.add('hidden');
+      }
+
+      lastGeneratedSummaryText =
+        'Bună ziua CoClean! Doresc o ofertă de curățenie:\n' +
+        '• Tip spațiu: ' + spaceType + '\n' +
+        '• Suprafață aprox.: ' + areaSqm + '\n' +
+        '• Localitate: ' + location + '\n' +
+        '• Frecvență: ' + frequency + '\n' +
+        '• Solicitant: ' + contactName + '\n' +
+        '• Telefon: ' + contactPhone +
+        (contactEmail ? '\n• Email: ' + contactEmail : '') +
+        (additionalDetails ? '\n• Detalii: ' + additionalDetails : '');
+
+      document.getElementById('whatsapp-direct-link').href =
+        'https://wa.me/40763520744?text=' + encodeURIComponent(lastGeneratedSummaryText);
+
+      quoteForm.classList.add('hidden');
+      quoteConfirmation.classList.remove('hidden');
+      quoteConfirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('copy-summary-btn').addEventListener('click', function () {
+      var tempTextarea = document.createElement('textarea');
+      tempTextarea.value = lastGeneratedSummaryText;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        var btnText = document.getElementById('copy-btn-text');
+        btnText.textContent = 'Copiat!';
+        setTimeout(function () {
+          btnText.textContent = 'Copiază rezumatul';
+        }, 2500);
+      } catch (err) {
+        console.error(err);
+      }
+      document.body.removeChild(tempTextarea);
+    });
+
+    document.getElementById('new-quote-btn').addEventListener('click', function () {
+      quoteConfirmation.classList.add('hidden');
+      quoteForm.classList.remove('hidden');
+    });
+  </script>
 </body>
+
 </html>
